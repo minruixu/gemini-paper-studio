@@ -1,0 +1,18 @@
+{
+  "id": "launch-keynote-rasalgethi-en",
+  "name": "Keynote Launch · Gemini 3.8 Flash TTS · Rasalgethi (English)",
+  "chosen_on": "2026-12-05",
+  "chosen_by": "Gemini Paper Studio Product Launch Film",
+  "engine": {
+    "backend": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Rasalgethi",
+    "style": null,
+    "style_mode": "prefix",
+    "template": "### Director Notes\nVoice: An inspiring, articulate Google I/O and DeepMind keynote presenter unveiling a flagship AI product in crisp standard American English.\nStyle: Confident, warm, and kinetic with clean phrasing, deliberate pauses on headline punchlines, and clear emphasis on product names and verified metrics. Energetic yet grounded and authoritative — never cheesy, never robotic, never rushed.\nPace: Brisk, engaging keynote cadence (~160 words per minute).\n### Transcript (Read ONLY this section)\n{text}",
+    "tempo": 1.0
+  },
+  "tool": "paper-studio/tools/tts_v4.py (paragraph synthesis + word-level alignment)",
+  "api": "paper-studio/tools/gemini_api.py (Vertex AI, metered)",
+  "notes": "Pure American English Google Keynote presenter voice using Gemini 3.8 Flash TTS (Rasalgethi) with prefix director notes."
+}

@@ -1,0 +1,519 @@
+{
+  "paper": "DuoDiscover: Scaling Autonomous Discovery Beyond the Evaluation Bottleneck (arXiv:2610.17184v1, 2026-10-12)",
+  "style": "lecture-v4",
+  "tempo": 1.0,
+  "lead": 0.15,
+  "palette": {
+    "system": "#0a84ff",
+    "fast_loop": "#30d158",
+    "slow_loop": "#ff9f0a",
+    "fidelity": "#bf5af2",
+    "result": "#64d2ff"
+  },
+  "lines": [
+    {
+      "id": "H01",
+      "scene": "hook",
+      "para": 1,
+      "text": "Autonomous optimization, from software to silicon.",
+      "say": "Autonomous optimization, from software to silicon.",
+      "ev": "p.1 Abstract: \"DuoDiscover enables autonomous optimization from software to chip architecture.\"",
+      "gap": 0.25
+    },
+    {
+      "id": "H02",
+      "scene": "hook",
+      "para": 1,
+      "text": "On CPU microarchitecture design, it surpasses the best human design.",
+      "say": "On CPU microarchitecture design, it surpasses the best human design.",
+      "ev": "p.1 Abstract: \"surpasses both AlphaEvolve-based ArchAgent v2 and the best human design\"; p.8 Table 2 Overall +6.31% vs +3.82% vs +3.52% (DPC4 task).",
+      "gap": 0.25
+    },
+    {
+      "id": "H03",
+      "scene": "title",
+      "para": 2,
+      "text": "DuoDiscover, from Google, UC Berkeley, and Stanford.",
+      "say": "DuoDiscover, from Google, UC Berkeley, and Stanford.",
+      "ev": "p.1 Title & Affiliations: DuoDiscover: Scaling Autonomous Discovery Beyond the Evaluation Bottleneck; Google, UC Berkeley, Stanford University.",
+      "gap": 0.35
+    },
+    {
+      "id": "A01",
+      "scene": "abs",
+      "para": 3,
+      "text": "Evaluation has long been central to AI progress, and it is just as critical for autonomous discovery.",
+      "say": "Evaluation has long been central to AI progress, and it is just as critical for autonomous discovery.",
+      "ev": "p.1 Abstract s1",
+      "gap": 0.12
+    },
+    {
+      "id": "A02",
+      "scene": "abs",
+      "para": 3,
+      "text": "Yet scaling autonomous discovery to real-world engineering challenges hits a fundamental bottleneck: the cost of evaluating progress.",
+      "say": "Yet scaling autonomous discovery to real-world engineering challenges hits a fundamental bottleneck: the cost of evaluating progress.",
+      "ev": "p.1 Abstract s2",
+      "gap": 0.12
+    },
+    {
+      "id": "A03",
+      "scene": "abs",
+      "para": 3,
+      "text": "A single true evaluation, such as a full benchmark suite or serving trace, can take hours, leaving a search budget for only a handful of evaluations.",
+      "say": "A single true evaluation, such as a full benchmark suite or serving trace, can take hours, leaving a search budget for only a handful of evaluations.",
+      "ev": "p.1 Abstract s3",
+      "gap": 0.15
+    },
+    {
+      "id": "A04",
+      "scene": "abs",
+      "para": 4,
+      "text": "DuoDiscover jointly discovers both what to optimize and how to evaluate progress efficiently, through three core mechanisms.",
+      "say": "DuoDiscover jointly discovers both what to optimize and how to evaluate progress efficiently, through three core mechanisms.",
+      "ev": "p.1 Abstract s4",
+      "gap": 0.12
+    },
+    {
+      "id": "A05",
+      "scene": "abs",
+      "para": 4,
+      "text": "First, each coding agent co-discovers an optimization target and a fast, tailored proxy evaluator called a yardstick, hill-climbing the yardstick instead of the true evaluator.",
+      "say": "First, each coding agent co-discovers an optimization target and a fast, tailored proxy evaluator called a yardstick, hill-climbing the yardstick instead of the true evaluator.",
+      "ev": "p.1 Abstract s5-6",
+      "gap": 0.12
+    },
+    {
+      "id": "A06",
+      "scene": "abs",
+      "para": 4,
+      "text": "Second, because search can exploit gaps between a yardstick and the true objective, a fidelity test continuously checks rank correlation and invalidates yardsticks that drift.",
+      "say": "Second, because search can exploit gaps between a yardstick and the true objective, a fidelity test continuously checks rank correlation and invalidates yardsticks that drift.",
+      "ev": "p.1 Abstract s7",
+      "gap": 0.12
+    },
+    {
+      "id": "A07",
+      "scene": "abs",
+      "para": 4,
+      "text": "Third, the fleet operates bottom-up without central problem decomposition: a lightweight orchestrator spawns and terminates agents, shares briefings, and seeds new agents from confirmed discoveries.",
+      "say": "Third, the fleet operates bottom-up without central problem decomposition: a lightweight orchestrator spawns and terminates agents, shares briefings, and seeds new agents from confirmed discoveries.",
+      "ev": "p.1 Abstract s8-9",
+      "gap": 0.15
+    },
+    {
+      "id": "A08",
+      "scene": "abs",
+      "para": 5,
+      "text": "DuoDiscover extends autonomous optimization from software to chip architecture, demonstrated across two repository-level benchmarks and four GPU and TPU kernel suites covering hundreds of kernels.",
+      "say": "DuoDiscover extends autonomous optimization from software to chip architecture, demonstrated across two repository-level benchmarks and four GPU and TPU kernel suites covering hundreds of kernels.",
+      "ev": "p.1 Abstract s10-11",
+      "gap": 0.12
+    },
+    {
+      "id": "A09",
+      "scene": "abs",
+      "para": 5,
+      "text": "On SWE-fficiency, it doubles the average speedup achieved by human experts.",
+      "say": "On SWE-fficiency, it doubles the average speedup achieved by human experts.",
+      "ev": "p.1 Abstract s12",
+      "gap": 0.12
+    },
+    {
+      "id": "A10",
+      "scene": "abs",
+      "para": 5,
+      "text": "On SOL-Exec, it ranks first on 121 of 235 kernels and reaches the top three on 212.",
+      "say": "On SOL-Exec, it ranks first on 121 of 235 kernels and reaches the top three on 212.",
+      "ev": "p.1 Abstract s13",
+      "gap": 0.12
+    },
+    {
+      "id": "A11",
+      "scene": "abs",
+      "para": 5,
+      "text": "On the heavily optimized vLLM and SQLite engines, it achieves 1.92x and 1.38x gains over the base code.",
+      "say": "On the heavily optimized vLLM and SQLite engines, it achieves 1.92 times and 1.38 times gains over the base code.",
+      "ev": "p.1 Abstract s14",
+      "gap": 0.12
+    },
+    {
+      "id": "A12",
+      "scene": "abs",
+      "para": 5,
+      "text": "On a CPU microarchitecture task with evaluations up to 28 hours, it surpasses both AlphaEvolve-based ArchAgent v2 and the best human design, delivering 1.65x ArchAgent v2's gain in 16.7 days versus more than 40 days.",
+      "say": "On a CPU microarchitecture task with evaluations up to 28 hours, it surpasses both AlphaEvolve-based ArchAgent v2 and the best human design, delivering 1.65 times ArchAgent v2's gain in 16.7 days versus more than 40 days.",
+      "ev": "p.1 Abstract s15",
+      "gap": 0.4
+    },
+    {
+      "id": "M01",
+      "scene": "mot",
+      "para": 6,
+      "text": "Consider a concrete example: optimizing vLLM for multi-objective serving takes 85 minutes per true evaluation, limiting even frontier coding agents to about a dozen evaluations in a 20-hour budget.",
+      "say": "Consider a concrete example: optimizing vLLM for multi-objective serving takes 85 minutes per true evaluation, limiting even frontier coding agents to about a dozen evaluations in a 20-hour budget.",
+      "ev": "p.2 Section 1 para 1",
+      "gap": 0.12
+    },
+    {
+      "id": "M02",
+      "scene": "mot",
+      "para": 6,
+      "text": "A natural idea is to guide search with cheap proxy evaluators: large speedups often come from a few code regions, or targets, whose progress can be measured far more cheaply.",
+      "say": "A natural idea is to guide search with cheap proxy evaluators: large speedups often come from a few code regions, or targets, whose progress can be measured far more cheaply.",
+      "ev": "p.2 Section 1 para 2",
+      "gap": 0.12
+    },
+    {
+      "id": "M03",
+      "scene": "mot",
+      "para": 6,
+      "text": "Three challenges stand in the way: proxies are target-specific and cannot be hand-crafted one by one; the agent must find the right target and a reliable proxy together; and proxies degrade when search exploits them.",
+      "say": "Three challenges stand in the way: proxies are target-specific and cannot be hand-crafted one by one; the agent must find the right target and a reliable proxy together; and proxies degrade when search exploits them.",
+      "ev": "p.2 Section 1 para 2",
+      "gap": 0.4
+    },
+    {
+      "id": "K01",
+      "scene": "con",
+      "para": 7,
+      "text": "Rather than a separate bulleted list, the paper frames its contribution around three tightly coupled mechanisms:",
+      "say": "Rather than a separate bulleted list, the paper frames its contribution around three tightly coupled mechanisms:",
+      "ev": "p.1 Abstract",
+      "gap": 0.1
+    },
+    {
+      "id": "K02",
+      "scene": "con",
+      "para": 7,
+      "text": "One, co-discovery of targets and yardsticks; two, continuous fidelity testing to validate or invalidate yardsticks; and three, a bottom-up fleet coordinated by a lightweight orchestrator.",
+      "say": "One, co-discovery of targets and yardsticks; two, continuous fidelity testing to validate or invalidate yardsticks; and three, a bottom-up fleet coordinated by a lightweight orchestrator.",
+      "ev": "p.1 Abstract; p.2 Section 1",
+      "gap": 0.1
+    },
+    {
+      "id": "K03",
+      "scene": "con",
+      "para": 7,
+      "text": "Together, they demonstrate autonomous optimization spanning software repositories, kernels, and chip architecture.",
+      "say": "Together, they demonstrate autonomous optimization spanning software repositories, kernels, and chip architecture.",
+      "ev": "p.1 Abstract; p.2 Section 1",
+      "gap": 0.45
+    },
+    {
+      "id": "O01",
+      "scene": "ovr",
+      "para": 8,
+      "text": "Figure 2 gives the method overview. On the left is the fleet: each worker agent operates on its own copy of the codebase under the orchestrator's coordination.",
+      "say": "Figure 2 gives the method overview. On the left is the fleet: each worker agent operates on its own copy of the codebase under the orchestrator's coordination.",
+      "ev": "p.3 Figure 2 left",
+      "gap": 0.1
+    },
+    {
+      "id": "O02",
+      "scene": "ovr",
+      "para": 8,
+      "text": "The orchestrator terminates stalled agents in (a), combines agents A and C to spawn a new worker in (b), and sends briefings to running agents in (c).",
+      "say": "The orchestrator terminates stalled agents in a, combines agents A and C to spawn a new worker in b, and sends briefings to running agents in c.",
+      "ev": "p.3 Figure 2 caption",
+      "gap": 0.1
+    },
+    {
+      "id": "O03",
+      "scene": "ovr",
+      "para": 8,
+      "text": "On the right is a single agent: its fast loop co-discovers a target and yardstick to climb cheaply, while the slow loop confirms gains with true evaluations and runs the fidelity test.",
+      "say": "On the right is a single agent: its fast loop co-discovers a target and yardstick to climb cheaply, while the slow loop confirms gains with true evaluations and runs the fidelity test.",
+      "ev": "p.3 Figure 2 caption",
+      "gap": 0.4
+    },
+    {
+      "id": "P01",
+      "scene": "prob",
+      "para": 9,
+      "text": "In Section 2.1, X denotes the space of all program states, from a single kernel file to an entire repository; x0 is the initial program, and each edit maps one state to another.",
+      "say": "In Section 2.1, X denotes the space of all program states, from a single kernel file to an entire repository; x zero is the initial program, and each edit maps one state to another.",
+      "ev": "p.3 Section 2.1",
+      "gap": 0.1
+    },
+    {
+      "id": "P02",
+      "scene": "prob",
+      "para": 9,
+      "text": "The true objective f maps a state to a scalar score, higher is better, returning invalid if correctness checks fail, at an evaluation cost c_f.",
+      "say": "The true objective f maps a state to a scalar score, higher is better, returning invalid if correctness checks fail, at an evaluation cost c sub f.",
+      "ev": "p.3 Section 2.1",
+      "gap": 0.1
+    },
+    {
+      "id": "P03",
+      "scene": "prob",
+      "para": 9,
+      "text": "A fleet of N agents shares a fixed wall-clock budget, aiming to discover the state with the highest possible true score f.",
+      "say": "A fleet of N agents shares a fixed wall-clock budget, aiming to discover the state with the highest possible true score f.",
+      "ev": "p.3 Section 2.1",
+      "gap": 0.4
+    },
+    {
+      "id": "G01",
+      "scene": "tgt",
+      "para": 10,
+      "text": "In Section 2.2, each worker is an off-the-shelf LLM coding agent that handles profiling, target selection, yardstick construction, and edits, while the orchestrator handles only measurement and coordination.",
+      "say": "In Section 2.2, each worker is an off-the-shelf LLM coding agent that handles profiling, target selection, yardstick construction, and edits, while the orchestrator handles only measurement and coordination.",
+      "ev": "p.3 Section 2.2",
+      "gap": 0.1
+    },
+    {
+      "id": "G02",
+      "scene": "tgt",
+      "para": 10,
+      "text": "A target T is a code region such as a function, and X_T is the set of states reachable by editing inside T. Unlike AlphaEvolve, where users mark code blocks, agents choose their own targets.",
+      "say": "A target T is a code region such as a function, and X sub T is the set of states reachable by editing inside T. Unlike AlphaEvolve, where users mark code blocks, agents choose their own targets.",
+      "ev": "p.3 Section 2.2",
+      "gap": 0.1
+    },
+    {
+      "id": "G03",
+      "scene": "tgt",
+      "para": 10,
+      "text": "Each agent also estimates T's share w_T of the true score: by Amdahl's law, the ceiling speedup is 1/(1 - w_T), so a 20% component caps out at 1.25x.",
+      "say": "Each agent also estimates T's share w sub T of the true score: by Amdahl's law, the ceiling speedup is one over one minus w sub T, so a 20 percent component caps out at 1.25 times.",
+      "ev": "p.4 Section 2.2",
+      "gap": 0.1
+    },
+    {
+      "id": "G04",
+      "scene": "tgt",
+      "para": 10,
+      "text": "A yardstick g_T is an agent-written scoring script returning a score and correctness flag at cost c_g much lower than c_f; the orchestrator measures the speedup ratio r = c_f/c_g so the agent can decide whether to keep it.",
+      "say": "A yardstick g sub T is an agent-written scoring script returning a score and correctness flag at cost c sub g much lower than c sub f; the orchestrator measures the speedup ratio r equals c sub f over c sub g so the agent can decide whether to keep it.",
+      "ev": "p.4 Section 2.2",
+      "gap": 0.12
+    },
+    {
+      "id": "G05",
+      "scene": "tgt",
+      "para": 11,
+      "text": "Its absolute scale does not need to match f, only its ranking: differences in g_T between edits should share the same sign as differences in f.",
+      "say": "Its absolute scale does not need to match f, only its ranking: differences in g sub T between edits should share the same sign as differences in f.",
+      "ev": "p.4 Section 2.2 sign(...)",
+      "gap": 0.1
+    },
+    {
+      "id": "G06",
+      "scene": "tgt",
+      "para": 11,
+      "text": "In practice, yardsticks fall into four families: reduced or lower-precision inputs, profiling harnesses, relevant test subsets, and static cost models.",
+      "say": "In practice, yardsticks fall into four families: reduced or lower-precision inputs, profiling harnesses, relevant test subsets, and static cost models.",
+      "ev": "Appendix F.2; Table 15",
+      "gap": 0.1
+    },
+    {
+      "id": "G07",
+      "scene": "tgt",
+      "para": 11,
+      "text": "Co-discovery means selecting target and yardstick together: a target is only actionable if a cheap, correlated yardstick exists, and a yardstick only matters if its target moves f.",
+      "say": "Co-discovery means selecting target and yardstick together: a target is only actionable if a cheap, correlated yardstick exists, and a yardstick only matters if its target moves f.",
+      "ev": "p.4 Section 2.2",
+      "gap": 0.1
+    },
+    {
+      "id": "G08",
+      "scene": "tgt",
+      "para": 11,
+      "text": "For example, in vLLM one agent targeted scheduler prefill batching with a simple decode-step time model that runs in seconds, compared to 85 minutes for true evaluation.",
+      "say": "For example, in vLLM one agent targeted scheduler prefill batching with a simple decode-step time model that runs in seconds, compared to 85 minutes for true evaluation.",
+      "ev": "p.4 Section 2.2",
+      "gap": 0.4
+    },
+    {
+      "id": "L01",
+      "scene": "loop",
+      "para": 12,
+      "text": "In Section 2.3, each target runs two nested loops. The fast loop takes most of the time: edit the target, score with g_T, keep improvements, and revert regressions.",
+      "say": "In Section 2.3, each target runs two nested loops. The fast loop takes most of the time: edit the target, score with g sub T, keep improvements, and revert regressions.",
+      "ev": "p.4 Section 2.3",
+      "gap": 0.1
+    },
+    {
+      "id": "L02",
+      "scene": "loop",
+      "para": 12,
+      "text": "The slow loop runs a true evaluation to confirm the gains reported by the yardstick.",
+      "say": "The slow loop runs a true evaluation to confirm the gains reported by the yardstick.",
+      "ev": "p.4 Section 2.3",
+      "gap": 0.15
+    },
+    {
+      "id": "L03",
+      "scene": "loop",
+      "para": 13,
+      "text": "Search is bottom-up without upfront problem decomposition: the orchestrator coordinates rather than plans. It periodically reads progress summaries and acts through three primitives:",
+      "say": "Search is bottom-up without upfront problem decomposition: the orchestrator coordinates rather than plans. It periodically reads progress summaries and acts through three primitives:",
+      "ev": "p.4 Section 2.3",
+      "gap": 0.1
+    },
+    {
+      "id": "L04",
+      "scene": "loop",
+      "para": 13,
+      "text": "Terminate agents that stall; spawn new agents on promising or uncovered targets; and brief active agents on what peers have discovered.",
+      "say": "Terminate agents that stall; spawn new agents on promising or uncovered targets; and brief active agents on what peers have discovered.",
+      "ev": "p.4 Section 2.3",
+      "gap": 0.1
+    },
+    {
+      "id": "L05",
+      "scene": "loop",
+      "para": 13,
+      "text": "Spawned agents start in one of three ways: from scratch; via transfer, inheriting the best confirmed state; or via combine, re-implementing confirmed changes from multiple agents and keeping each only after true evaluation confirms it.",
+      "say": "Spawned agents start in one of three ways: from scratch; via transfer, inheriting the best confirmed state; or via combine, re-implementing confirmed changes from multiple agents and keeping each only after true evaluation confirms it.",
+      "ev": "p.4 Section 2.3",
+      "gap": 0.1
+    },
+    {
+      "id": "L06",
+      "scene": "loop",
+      "para": 13,
+      "text": "Because workers are cheap while true evaluations are scarce, what the orchestrator really allocates is true evaluation budget, steering it toward agents making real progress.",
+      "say": "Because workers are cheap while true evaluations are scarce, what the orchestrator really allocates is true evaluation budget, steering it toward agents making real progress.",
+      "ev": "p.2 Section 1",
+      "gap": 0.1
+    },
+    {
+      "id": "L07",
+      "scene": "loop",
+      "para": 13,
+      "text": "During a vLLM run, it terminated one agent, steered three others away from throughput to explore new areas, and later spawned a fourth on a fresh target using transfer from existing gains.",
+      "say": "During a vLLM run, it terminated one agent, steered three others away from throughput to explore new areas, and later spawned a fourth on a fresh target using transfer from existing gains.",
+      "ev": "p.4 Section 2.3",
+      "gap": 0.4
+    },
+    {
+      "id": "F01",
+      "scene": "fid",
+      "para": 14,
+      "text": "Section 2.4 introduces the fidelity test, which uses Kendall's tau rank correlation to verify whether a yardstick orders states consistently with f.",
+      "say": "Section 2.4 introduces the fidelity test, which uses Kendall's tau rank correlation to verify whether a yardstick orders states consistently with f.",
+      "ev": "p.4 Section 2.4",
+      "gap": 0.1
+    },
+    {
+      "id": "F02",
+      "scene": "fid",
+      "para": 14,
+      "text": "Only pairs separated by more than 2 sigma-hat times the mean true score are counted; with n_c concordant and n_d discordant pairs, tau equals (n_c - n_d) / (n_c + n_d).",
+      "say": "Only pairs separated by more than two sigma hat times the mean true score are counted; with n sub c concordant and n sub d discordant pairs, tau equals n sub c minus n sub d, divided by n sub c plus n sub d.",
+      "ev": "Appendix A.1 Eq. (1)",
+      "gap": 0.1
+    },
+    {
+      "id": "F03",
+      "scene": "fid",
+      "para": 14,
+      "text": "Once noise is measured, with at least six distinguishable states, tau at least 0.5, and a significant permutation test, the yardstick is validated; with sufficient evidence and tau below 0.5, it is invalidated.",
+      "say": "Once noise is measured, with at least six distinguishable states, tau at least zero point five, and a significant permutation test, the yardstick is validated; with sufficient evidence and tau below zero point five, it is invalidated.",
+      "ev": "Appendix A.1; p.4 Section 2.4",
+      "gap": 0.12
+    },
+    {
+      "id": "F04",
+      "scene": "fid",
+      "para": 15,
+      "text": "Because hill-climbing optimizes the yardstick directly, search can exploit gaps between g_T and f, known as reward hacking; therefore every yardstick is re-tested after each true evaluation.",
+      "say": "Because hill-climbing optimizes the yardstick directly, search can exploit gaps between g sub T and f, known as reward hacking; therefore every yardstick is re-tested after each true evaluation.",
+      "ev": "p.4 Section 2.4",
+      "gap": 0.1
+    },
+    {
+      "id": "F05",
+      "scene": "fid",
+      "para": 15,
+      "text": "A fresh, untested yardstick may still guide early climbing; once invalidated, the orchestrator stops spending true evaluations on its candidates, and the agent rebuilds it or switches targets.",
+      "say": "A fresh, untested yardstick may still guide early climbing; once invalidated, the orchestrator stops spending true evaluations on its candidates, and the agent rebuilds it or switches targets.",
+      "ev": "p.5 Section 2.4; Appendix A.1",
+      "gap": 0.1
+    },
+    {
+      "id": "F06",
+      "scene": "fid",
+      "para": 15,
+      "text": "In vLLM, a load-sweep yardstick initially passed validation, later inverted its ranking under higher load and was invalidated, and passed again after being rebuilt; every gain is confirmed by true evaluation before acceptance.",
+      "say": "In vLLM, a load-sweep yardstick initially passed validation, later inverted its ranking under higher load and was invalidated, and passed again after being rebuilt; every gain is confirmed by true evaluation before acceptance.",
+      "ev": "p.5 Section 2.4; p.2 Section 1",
+      "gap": 0.45
+    },
+    {
+      "id": "R01",
+      "scene": "res",
+      "para": 16,
+      "text": "Now for the results: by default, every method runs under the same budget of 8 hours and 4 agents.",
+      "say": "Now for the results: by default, every method runs under the same budget of 8 hours and 4 agents.",
+      "ev": "p.5 Section 3",
+      "gap": 0.1
+    },
+    {
+      "id": "R02",
+      "scene": "res",
+      "para": 16,
+      "text": "In Table 1, DuoDiscover outperforms every baseline across all six benchmarks.",
+      "say": "In Table 1, DuoDiscover outperforms every baseline across all six benchmarks.",
+      "ev": "p.5 Section 3.1; p.6 Table 1",
+      "gap": 0.1
+    },
+    {
+      "id": "R03",
+      "scene": "res",
+      "para": 16,
+      "text": "On the SOL-Exec leaderboard, it ranks first on 121 kernels in Figure 5, with per-kernel breakdowns for FA4 and TPU shown in Figures 6 and 7.",
+      "say": "On the SOL-Exec leaderboard, it ranks first on 121 kernels in Figure 5, with per-kernel breakdowns for FA4 and TPU shown in Figures 6 and 7.",
+      "ev": "p.6; Appendix C.3-C.6",
+      "gap": 0.1
+    },
+    {
+      "id": "R04",
+      "scene": "res",
+      "para": 16,
+      "text": "Across real systems — vLLM, FreeToken, SQLite, and zstd — DuoDiscover beats Claude Code on all four, reaching 1.92x on vLLM across Figures 1, 3, 8, and 9.",
+      "say": "Across real systems, vLLM, FreeToken, SQLite, and zstd, DuoDiscover beats Claude Code on all four, reaching 1.92 times on vLLM across Figures 1, 3, 8, and 9.",
+      "ev": "p.7 Figure 3; Figures 1, 8, 9",
+      "gap": 0.12
+    },
+    {
+      "id": "R05",
+      "scene": "res",
+      "para": 17,
+      "text": "In CPU chip design on DPC4, Table 2 shows DuoDiscover surpassing both ArchAgent v2 and the best human design.",
+      "say": "In CPU chip design on DPC4, Table 2 shows DuoDiscover surpassing both ArchAgent v2 and the best human design.",
+      "ev": "p.8 Table 2",
+      "gap": 0.1
+    },
+    {
+      "id": "R06",
+      "scene": "res",
+      "para": 17,
+      "text": "Yardsticks run 22 to 53x faster than true evaluations in Table 3 and Figure 12, matching Claude Code's final score in just 2.8 hours in Figure 4.",
+      "say": "Yardsticks run 22 to 53 times faster than true evaluations in Table 3 and Figure 12, matching Claude Code's final score in just 2.8 hours in Figure 4.",
+      "ev": "p.9 Table 3, Figure 4; Figure 12",
+      "gap": 0.1
+    },
+    {
+      "id": "R07",
+      "scene": "res",
+      "para": 17,
+      "text": "In the Tables 4 and 5 ablations, adding each mechanism raises performance, untested yardsticks hurt scores, and removing any orchestration primitive drops performance.",
+      "say": "In the Tables 4 and 5 ablations, adding each mechanism raises performance, untested yardsticks hurt scores, and removing any orchestration primitive drops performance.",
+      "ev": "p.9-10 Tables 4-5",
+      "gap": 0.1
+    },
+    {
+      "id": "R08",
+      "scene": "res",
+      "para": 17,
+      "text": "Swapping the backbone to Gemini 3.8 Flash yields the same pattern of gains in Table 6, and scaling the fleet to 16 agents reaches 85.96% SOL in Figures 10 and 11.",
+      "say": "Swapping the backbone to Gemini 3.8 Flash yields the same pattern of gains in Table 6, and scaling the fleet to 16 agents reaches 85.96 percent SOL in Figures 10 and 11.",
+      "ev": "p.10 Table 6; Appendix E",
+      "gap": 1.6
+    }
+  ]
+}

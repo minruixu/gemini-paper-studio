@@ -1,0 +1,5 @@
+{
+ "name": "paper-studio-engine",
+ "private": true,
+ "dependencies": { "katex": "0.16.11" }
+}

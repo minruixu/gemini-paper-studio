@@ -1,0 +1,806 @@
+[
+  {
+    "fact_id": "F01",
+    "category": "problem_statement",
+    "metric": "Core Bottleneck of Autonomous Discovery",
+    "value": "Cost of evaluating progress (hours per true evaluation)",
+    "baseline": "Fixed-evaluator search harnesses",
+    "benchmark": "Real-world engineering challenges",
+    "provenance": {
+      "id": "prov-f01",
+      "paper_id": "2610.17184",
+      "arxiv": "2610.17184",
+      "file_path": "paper-studio/papers/duodiscover-en-2610.17184/paper.pdf",
+      "source_type": "pdf_text",
+      "type": "text",
+      "page_number": 1,
+      "target_text": "scaling autonomous discovery to real-world engineering challenges faces a fundamental bottleneck: the cost of evaluating progress.",
+      "fields": {
+        "value": {
+          "id": "prov-1-value",
+          "page_number": 1,
+          "box": {
+            "x": 0.1014,
+            "y": 0.3128,
+            "width": 0.7972,
+            "height": 0.0413
+          },
+          "rects": [
+            {
+              "x": 0.6742,
+              "y": 0.3128,
+              "width": 0.2244,
+              "height": 0.0243
+            },
+            {
+              "x": 0.1014,
+              "y": 0.3299,
+              "width": 0.2143,
+              "height": 0.0243
+            }
+          ],
+          "target_text": "fundamental bottleneck: the cost of evaluating progress"
+        },
+        "benchmark": {
+          "id": "prov-1-benchmark",
+          "page_number": 1,
+          "box": {
+            "x": 0.3535,
+            "y": 0.3128,
+            "width": 0.2652,
+            "height": 0.0243
+          },
+          "rects": [
+            {
+              "x": 0.3535,
+              "y": 0.3128,
+              "width": 0.2652,
+              "height": 0.0243
+            }
+          ],
+          "target_text": "real-world engineering challenges"
+        }
+      }
+    }
+  },
+  {
+    "fact_id": "F02",
+    "category": "problem_statement",
+    "metric": "vLLM True Evaluation Latency",
+    "value": "85 minutes per true evaluation",
+    "baseline": "A dozen evaluations in a 20-hour budget",
+    "benchmark": "vLLM multi-objective serving",
+    "provenance": {
+      "id": "prov-f02",
+      "paper_id": "2610.17184",
+      "arxiv": "2610.17184",
+      "file_path": "paper-studio/papers/duodiscover-en-2610.17184/paper.pdf",
+      "source_type": "pdf_text",
+      "type": "text",
+      "page_number": 2,
+      "target_text": "optimizing vLLM for multi-objective serving requires 85 minutes per true evaluation, limiting even frontier coding agents to a dozen evaluations within a 20-hour search budget.",
+      "fields": {
+        "value": {
+          "id": "prov-2-value",
+          "page_number": 2,
+          "box": {
+            "x": 0.1014,
+            "y": 0.2442,
+            "width": 0.2607,
+            "height": 0.026
+          },
+          "rects": [
+            {
+              "x": 0.1014,
+              "y": 0.2442,
+              "width": 0.2607,
+              "height": 0.026
+            }
+          ],
+          "target_text": "85 minutes per true evaluation"
+        },
+        "baseline": {
+          "id": "prov-2-baseline",
+          "page_number": 2,
+          "box": {
+            "x": 0.1014,
+            "y": 0.2442,
+            "width": 0.7972,
+            "height": 0.0421
+          },
+          "rects": [
+            {
+              "x": 0.6748,
+              "y": 0.2442,
+              "width": 0.2238,
+              "height": 0.026
+            },
+            {
+              "x": 0.1014,
+              "y": 0.2603,
+              "width": 0.2062,
+              "height": 0.026
+            }
+          ],
+          "target_text": "a dozen evaluations within a 20-hour search budget"
+        }
+      }
+    }
+  },
+  {
+    "fact_id": "F03",
+    "category": "mechanism",
+    "metric": "Target and Yardstick Co-discovery",
+    "value": "Worker agent co-discovers target and fast proxy evaluator (yardstick)",
+    "baseline": "Hand-crafted proxy evaluators",
+    "benchmark": "DuoDiscover Mechanism 1",
+    "provenance": {
+      "id": "prov-f03",
+      "paper_id": "2610.17184",
+      "arxiv": "2610.17184",
+      "file_path": "paper-studio/papers/duodiscover-en-2610.17184/paper.pdf",
+      "source_type": "pdf_text",
+      "type": "text",
+      "page_number": 1,
+      "target_text": "each worker in a fleet of coding agents co-discovers an optimization target and a fast, tailored proxy evaluator, which we call a yardstick.",
+      "fields": {
+        "value": {
+          "id": "prov-3-value",
+          "page_number": 1,
+          "box": {
+            "x": 0.1014,
+            "y": 0.381,
+            "width": 0.7975,
+            "height": 0.0413
+          },
+          "rects": [
+            {
+              "x": 0.6133,
+              "y": 0.381,
+              "width": 0.2856,
+              "height": 0.0243
+            },
+            {
+              "x": 0.1014,
+              "y": 0.398,
+              "width": 0.4853,
+              "height": 0.0243
+            }
+          ],
+          "target_text": "co-discovers an optimization target and a fast, tailored proxy evaluator, which we call a yardstick"
+        }
+      }
+    }
+  },
+  {
+    "fact_id": "F04",
+    "category": "mechanism",
+    "metric": "Fidelity Test Threshold (Kendall's tau)",
+    "value": "tau >= 0.5",
+    "baseline": "Unverified proxy hill-climbing (reward hacking)",
+    "benchmark": "DuoDiscover Mechanism 2 (Fidelity Test)",
+    "provenance": {
+      "id": "prov-f04",
+      "paper_id": "2610.17184",
+      "arxiv": "2610.17184",
+      "file_path": "paper-studio/papers/duodiscover-en-2610.17184/paper.pdf",
+      "source_type": "pdf_text",
+      "type": "text",
+      "page_number": 4,
+      "target_text": "A yardstick counts as correlated with f when \u03c4 \u2265 0.5 over these pairs.",
+      "fields": {
+        "value": {
+          "id": "prov-4-value",
+          "page_number": 4,
+          "box": {
+            "x": 0.563,
+            "y": 0.8093,
+            "width": 0.0324,
+            "height": 0.026
+          },
+          "rects": [
+            {
+              "x": 0.563,
+              "y": 0.8093,
+              "width": 0.0324,
+              "height": 0.026
+            }
+          ],
+          "target_text": "\u03c4 \u2265 0.5",
+          "normalized": "tau >= 0.5"
+        }
+      }
+    }
+  },
+  {
+    "fact_id": "F05",
+    "category": "benchmark_result",
+    "metric": "SWE-fficiency Geometric-Mean Speedup",
+    "value": "15.02x",
+    "baseline": "6.90x human expert patches; 12.81x Claude Code",
+    "benchmark": "SWE-fficiency-Lite (100 tasks)",
+    "provenance": {
+      "id": "prov-f05",
+      "paper_id": "2610.17184",
+      "arxiv": "2610.17184",
+      "file_path": "paper-studio/papers/duodiscover-en-2610.17184/paper.pdf",
+      "source_type": "pdf_text",
+      "type": "text",
+      "page_number": 6,
+      "target_text": "DuoDiscover gives a 15.02\u00d7 geometric-mean speedup, above the expert patches (6.90\u00d7) and all baselines: Claude Code (12.81\u00d7), PerfAgent (12.27\u00d7), and OpenEvolve (3.76\u00d7).",
+      "fields": {
+        "value": {
+          "id": "prov-5-value",
+          "page_number": 6,
+          "box": {
+            "x": 0.8343,
+            "y": 0.4336,
+            "width": 0.0643,
+            "height": 0.0327
+          },
+          "rects": [
+            {
+              "x": 0.8343,
+              "y": 0.4336,
+              "width": 0.0643,
+              "height": 0.0327
+            }
+          ],
+          "target_text": "15.02\u00d7",
+          "normalized": "15.02x"
+        },
+        "baseline": {
+          "id": "prov-5-baseline",
+          "page_number": 6,
+          "box": {
+            "x": 0.387,
+            "y": 0.4497,
+            "width": 0.187,
+            "height": 0.026
+          },
+          "rects": [
+            {
+              "x": 0.387,
+              "y": 0.4497,
+              "width": 0.187,
+              "height": 0.026
+            }
+          ],
+          "target_text": "expert patches (6.90\u00d7)",
+          "normalized": "6.90x human expert patches; 12.81x Claude Code"
+        }
+      }
+    }
+  },
+  {
+    "fact_id": "F06",
+    "category": "search_efficiency",
+    "metric": "Yardstick Median Speedup vs True Evaluation",
+    "value": "40 seconds median (22x faster than true evaluation)",
+    "baseline": "358 candidates tested on yardstick; only 59 sent to true eval",
+    "benchmark": "SWE-fficiency 20-task sample",
+    "provenance": {
+      "id": "prov-f06",
+      "paper_id": "2610.17184",
+      "arxiv": "2610.17184",
+      "file_path": "paper-studio/papers/duodiscover-en-2610.17184/paper.pdf",
+      "source_type": "pdf_text",
+      "type": "text",
+      "page_number": 6,
+      "target_text": "Because a yardstick runs in just 40 seconds on median, 22\u00d7 faster than a true evaluation, agents test 358 candidates on it and send only 59 to true evaluation.",
+      "fields": {
+        "value": {
+          "id": "prov-6-value",
+          "page_number": 6,
+          "box": {
+            "x": 0.2933,
+            "y": 0.5624,
+            "width": 0.4756,
+            "height": 0.0327
+          },
+          "rects": [
+            {
+              "x": 0.2933,
+              "y": 0.5624,
+              "width": 0.4756,
+              "height": 0.0327
+            }
+          ],
+          "target_text": "40 seconds on median, 22\u00d7 faster than a true evaluation"
+        },
+        "baseline": {
+          "id": "prov-6-baseline",
+          "page_number": 6,
+          "box": {
+            "x": 0.1014,
+            "y": 0.5624,
+            "width": 0.7972,
+            "height": 0.0421
+          },
+          "rects": [
+            {
+              "x": 0.8259,
+              "y": 0.5624,
+              "width": 0.0727,
+              "height": 0.026
+            },
+            {
+              "x": 0.1014,
+              "y": 0.5785,
+              "width": 0.4209,
+              "height": 0.026
+            }
+          ],
+          "target_text": "test 358 candidates on it and send only 59 to true evaluation"
+        }
+      }
+    }
+  },
+  {
+    "fact_id": "F07",
+    "category": "benchmark_result",
+    "metric": "FormulaCode Geometric-Mean Speedup",
+    "value": "2.156x",
+    "baseline": "1.778x Claude Code (+21% gain)",
+    "benchmark": "FormulaCode-V (25-task subset)",
+    "provenance": {
+      "id": "prov-f07",
+      "paper_id": "2610.17184",
+      "arxiv": "2610.17184",
+      "file_path": "paper-studio/papers/duodiscover-en-2610.17184/paper.pdf",
+      "source_type": "pdf_table",
+      "type": "text",
+      "page_number": 6,
+      "target_text": "2.156",
+      "row_anchor": "DuoDiscover (ours)",
+      "fields": {
+        "value": {
+          "id": "prov-7-value",
+          "page_number": 6,
+          "box": {
+            "x": 0.3205,
+            "y": 0.2891,
+            "width": 0.0461,
+            "height": 0.0223
+          },
+          "rects": [
+            {
+              "x": 0.3205,
+              "y": 0.2891,
+              "width": 0.0461,
+              "height": 0.0223
+            }
+          ],
+          "target_text": "2.156",
+          "normalized": "2.156x",
+          "row_anchor": "DuoDiscover (ours)"
+        },
+        "baseline": {
+          "id": "prov-7-baseline",
+          "page_number": 6,
+          "box": {
+            "x": 0.3214,
+            "y": 0.2331,
+            "width": 0.0444,
+            "height": 0.0222
+          },
+          "rects": [
+            {
+              "x": 0.3214,
+              "y": 0.2331,
+              "width": 0.0444,
+              "height": 0.0222
+            }
+          ],
+          "target_text": "1.778",
+          "normalized": "1.778x Claude Code (+21% gain)",
+          "row_anchor": "DuoDiscover (ours) | Claude Code"
+        }
+      }
+    }
+  },
+  {
+    "fact_id": "F08",
+    "category": "benchmark_result",
+    "metric": "SOL-Exec GPU Kernel Leaderboard",
+    "value": "79.74% mean SOL; 1st on 121/235 kernels, top-3 on 212",
+    "baseline": "67.31% Claude Code; 70.22% KDA",
+    "benchmark": "SOL-ExecBench (235 GPU kernels)",
+    "provenance": {
+      "id": "prov-f08",
+      "paper_id": "2610.17184",
+      "arxiv": "2610.17184",
+      "file_path": "paper-studio/papers/duodiscover-en-2610.17184/paper.pdf",
+      "source_type": "pdf_text",
+      "type": "text",
+      "page_number": 6,
+      "target_text": "DuoDiscover ranks first for 121 of the 235 kernels, second for 61, and third for 30 (Figure 5, Appendix C.3), with an average SOL score of 79.74%",
+      "fields": {
+        "value": {
+          "id": "prov-8-value",
+          "page_number": 6,
+          "box": {
+            "x": 0.4506,
+            "y": 0.8352,
+            "width": 0.1941,
+            "height": 0.026
+          },
+          "rects": [
+            {
+              "x": 0.4506,
+              "y": 0.8352,
+              "width": 0.1941,
+              "height": 0.026
+            }
+          ],
+          "target_text": "121 of the 235 kernels"
+        },
+        "benchmark": {
+          "id": "prov-8-benchmark",
+          "page_number": 6,
+          "box": {
+            "x": 0.3724,
+            "y": 0.8513,
+            "width": 0.2403,
+            "height": 0.026
+          },
+          "rects": [
+            {
+              "x": 0.3724,
+              "y": 0.8513,
+              "width": 0.2403,
+              "height": 0.026
+            }
+          ],
+          "target_text": "average SOL score of 79.74%"
+        }
+      }
+    }
+  },
+  {
+    "fact_id": "F09",
+    "category": "real_world_system",
+    "metric": "vLLM and SQLite Speedups",
+    "value": "1.92x on vLLM and 1.38x on SQLite",
+    "baseline": "1.07x Claude Code on vLLM",
+    "benchmark": "Real-world serving & database engines",
+    "provenance": {
+      "id": "prov-f09",
+      "paper_id": "2610.17184",
+      "arxiv": "2610.17184",
+      "file_path": "paper-studio/papers/duodiscover-en-2610.17184/paper.pdf",
+      "source_type": "pdf_text",
+      "type": "text",
+      "page_number": 1,
+      "target_text": "On the heavily optimized vLLM and SQLite engines, DuoDiscover achieves 1.92\u00d7 and 1.38\u00d7 gains over the base code.",
+      "fields": {
+        "value": {
+          "id": "prov-9-value",
+          "page_number": 1,
+          "box": {
+            "x": 0.3423,
+            "y": 0.5514,
+            "width": 0.334,
+            "height": 0.0303
+          },
+          "rects": [
+            {
+              "x": 0.3423,
+              "y": 0.5514,
+              "width": 0.334,
+              "height": 0.0303
+            }
+          ],
+          "target_text": "1.92\u00d7 and 1.38\u00d7 gains over the base code"
+        },
+        "baseline": {
+          "id": "prov-9-baseline",
+          "page_number": 1,
+          "box": {
+            "x": 0.1008,
+            "y": 0.8427,
+            "width": 0.1772,
+            "height": 0.026
+          },
+          "rects": [
+            {
+              "x": 0.1008,
+              "y": 0.8427,
+              "width": 0.1772,
+              "height": 0.026
+            }
+          ],
+          "target_text": "Claude Code\u2019s 1.07\u00d7"
+        }
+      }
+    }
+  },
+  {
+    "fact_id": "F10",
+    "category": "chip_design",
+    "metric": "CPU Microarchitecture Optimization (DPC4)",
+    "value": "1.65x ArchAgent v2's gain in 16.7 days",
+    "baseline": "ArchAgent v2 (>40 days); evaluations up to 28 hours",
+    "benchmark": "CPU Microarchitecture Design",
+    "provenance": {
+      "id": "prov-f10",
+      "paper_id": "2610.17184",
+      "arxiv": "2610.17184",
+      "file_path": "paper-studio/papers/duodiscover-en-2610.17184/paper.pdf",
+      "source_type": "pdf_text",
+      "type": "text",
+      "page_number": 1,
+      "target_text": "On a CPU microarchitecture optimization task with evaluations of up to 28 hours, DuoDiscover surpasses both AlphaEvolve-based ArchAgent v2 and the best human design, with 1.65\u00d7 ArchAgent v2\u2019s gain in 16.7 days versus more than 40 days",
+      "fields": {
+        "value": {
+          "id": "prov-10-value",
+          "page_number": 1,
+          "box": {
+            "x": 0.4798,
+            "y": 0.5855,
+            "width": 0.3174,
+            "height": 0.0303
+          },
+          "rects": [
+            {
+              "x": 0.4798,
+              "y": 0.5855,
+              "width": 0.3174,
+              "height": 0.0303
+            }
+          ],
+          "target_text": "1.65\u00d7 ArchAgent v2\u2019s gain in 16.7 days"
+        },
+        "baseline": {
+          "id": "prov-10-baseline",
+          "page_number": 1,
+          "box": {
+            "x": 0.2826,
+            "y": 0.5684,
+            "width": 0.2406,
+            "height": 0.0243
+          },
+          "rects": [
+            {
+              "x": 0.2826,
+              "y": 0.5684,
+              "width": 0.2406,
+              "height": 0.0243
+            }
+          ],
+          "target_text": "evaluations of up to 28 hours"
+        }
+      }
+    }
+  },
+  {
+    "fact_id": "F11",
+    "category": "chip_design",
+    "metric": "DPC4 Overall IPC Gain (Table 2)",
+    "value": "+6.31% overall IPC",
+    "baseline": "+3.82% ArchAgent v2; +3.52% BertiGO (best human)",
+    "benchmark": "DPC4 Data-Prefetcher Design (Table 2)",
+    "provenance": {
+      "id": "prov-f11",
+      "paper_id": "2610.17184",
+      "arxiv": "2610.17184",
+      "file_path": "paper-studio/papers/duodiscover-en-2610.17184/paper.pdf",
+      "source_type": "pdf_table",
+      "type": "text",
+      "page_number": 8,
+      "target_text": "+6.31%",
+      "row_anchor": "DuoDiscover",
+      "fields": {
+        "value": {
+          "id": "prov-11-value",
+          "page_number": 8,
+          "box": {
+            "x": 0.8266,
+            "y": 0.5678,
+            "width": 0.0632,
+            "height": 0.0223
+          },
+          "rects": [
+            {
+              "x": 0.8266,
+              "y": 0.5678,
+              "width": 0.0632,
+              "height": 0.0223
+            }
+          ],
+          "target_text": "+6.31%",
+          "row_anchor": "DuoDiscover"
+        },
+        "baseline": {
+          "id": "prov-11-baseline",
+          "page_number": 8,
+          "box": {
+            "x": 0.8275,
+            "y": 0.5476,
+            "width": 0.0614,
+            "height": 0.0222
+          },
+          "rects": [
+            {
+              "x": 0.8275,
+              "y": 0.5476,
+              "width": 0.0614,
+              "height": 0.0222
+            }
+          ],
+          "target_text": "+3.82%",
+          "normalized": "+3.82% ArchAgent v2; +3.52% BertiGO (best human)",
+          "row_anchor": "DuoDiscover | ArchAgent v2"
+        }
+      }
+    }
+  },
+  {
+    "fact_id": "F12",
+    "category": "search_efficiency",
+    "metric": "Yardstick Speedup & Sample Efficiency (Table 3, Fig 4)",
+    "value": "22x faster on repos (40s vs 15m), 53x faster on kernels (16s vs 14m); matches Claude Code in 2.8 hours",
+    "baseline": "Claude Code final score 69.12% in 8 hours",
+    "benchmark": "Yardstick Quality & Sample Efficiency",
+    "provenance": {
+      "id": "prov-f12",
+      "paper_id": "2610.17184",
+      "arxiv": "2610.17184",
+      "file_path": "paper-studio/papers/duodiscover-en-2610.17184/paper.pdf",
+      "source_type": "pdf_text",
+      "type": "text",
+      "page_number": 9,
+      "target_text": "Yardsticks score candidate edits 22\u00d7 faster on repositories (40 s vs. 15 min) and 53\u00d7 faster on kernels (16 s vs. 14 min) than true evaluations",
+      "fields": {
+        "value": {
+          "id": "prov-12-value",
+          "page_number": 9,
+          "box": {
+            "x": 0.1014,
+            "y": 0.4219,
+            "width": 0.7972,
+            "height": 0.0488
+          },
+          "rects": [
+            {
+              "x": 0.5118,
+              "y": 0.4219,
+              "width": 0.3868,
+              "height": 0.0327
+            },
+            {
+              "x": 0.1014,
+              "y": 0.438,
+              "width": 0.3231,
+              "height": 0.0327
+            }
+          ],
+          "target_text": "22\u00d7 faster on repositories (40 s vs. 15 min) and 53\u00d7 faster on kernels (16 s vs. 14 min)"
+        }
+      }
+    }
+  },
+  {
+    "fact_id": "F13",
+    "category": "generalization",
+    "metric": "Backbone Generalization to Gemini 3.8 Flash (Table 6)",
+    "value": "12.66x on SWE-fficiency; 73.26% SOL on SOL-Exec",
+    "baseline": "9.72x and 58.79% SOL for standalone Antigravity/Gemini 3.8 Flash",
+    "benchmark": "Backbone Coding-Agent Generalization (8h, 4 agents)",
+    "provenance": {
+      "id": "prov-f13",
+      "paper_id": "2610.17184",
+      "arxiv": "2610.17184",
+      "file_path": "paper-studio/papers/duodiscover-en-2610.17184/paper.pdf",
+      "source_type": "pdf_table",
+      "type": "text",
+      "page_number": 10,
+      "target_text": "73.26",
+      "row_anchor": "+DuoDiscover",
+      "fields": {
+        "value": {
+          "id": "prov-13-value",
+          "page_number": 10,
+          "box": {
+            "x": 0.4062,
+            "y": 0.3847,
+            "width": 0.0746,
+            "height": 0.026
+          },
+          "rects": [
+            {
+              "x": 0.4062,
+              "y": 0.3847,
+              "width": 0.0746,
+              "height": 0.026
+            }
+          ],
+          "target_text": "73.26",
+          "normalized": "12.66x on SWE-fficiency; 73.26% SOL on SOL-Exec",
+          "row_anchor": "+DuoDiscover"
+        },
+        "baseline": {
+          "id": "prov-13-baseline",
+          "page_number": 10,
+          "box": {
+            "x": 0.8295,
+            "y": 0.4079,
+            "width": 0.0444,
+            "height": 0.0222
+          },
+          "rects": [
+            {
+              "x": 0.8295,
+              "y": 0.4079,
+              "width": 0.0444,
+              "height": 0.0222
+            }
+          ],
+          "target_text": "58.79",
+          "normalized": "9.72x and 58.79% SOL for standalone Antigravity/Gemini 3.8 Flash",
+          "row_anchor": "+DuoDiscover | Antigravity/Gemini 3.8 Flash"
+        }
+      }
+    }
+  },
+  {
+    "fact_id": "F14",
+    "category": "scaling",
+    "metric": "Fleet Scaling to 16 Agents (Appendix E, Figs 10-11)",
+    "value": "85.96% SOL at N=16 agents",
+    "baseline": "72.20% SOL for isolated agents at N=16 (gap widens from 3.8 to 13.8 SOL)",
+    "benchmark": "SOL-Exec Fleet Scaling",
+    "provenance": {
+      "id": "prov-f14",
+      "paper_id": "2610.17184",
+      "arxiv": "2610.17184",
+      "file_path": "paper-studio/papers/duodiscover-en-2610.17184/paper.pdf",
+      "source_type": "pdf_text",
+      "type": "text",
+      "page_number": 30,
+      "target_text": "85.96%",
+      "fields": {
+        "value": {
+          "id": "prov-14-value",
+          "page_number": 30,
+          "box": {
+            "x": 0.3033,
+            "y": 0.387,
+            "width": 0.0167,
+            "height": 0.026
+          },
+          "rects": [
+            {
+              "x": 0.3033,
+              "y": 0.387,
+              "width": 0.0167,
+              "height": 0.026
+            }
+          ],
+          "target_text": "85.96%",
+          "normalized": "85.96% SOL at N=16 agents"
+        },
+        "baseline": {
+          "id": "prov-14-baseline",
+          "page_number": 30,
+          "box": {
+            "x": 0.2623,
+            "y": 0.3548,
+            "width": 0.0171,
+            "height": 0.026
+          },
+          "rects": [
+            {
+              "x": 0.2623,
+              "y": 0.3548,
+              "width": 0.0171,
+              "height": 0.026
+            }
+          ],
+          "target_text": "72.20%",
+          "normalized": "72.20% SOL for isolated agents at N=16 (gap widens from 3.8 to 13.8 SOL)"
+        }
+      }
+    }
+  }
+]

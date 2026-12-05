@@ -1,0 +1,249 @@
+{
+  "paper": "Gemini Paper Studio: V2 Product Launch Film (Powered by the Google AI Suite)",
+  "style": "lecture-v4",
+  "tempo": 1.0,
+  "lead": 0.1,
+  "palette": {
+    "google_blue": "#4285F4",
+    "google_green": "#34A853",
+    "google_amber": "#FBBC04",
+    "google_red": "#EA4335",
+    "gemini_purple": "#9B72CB"
+  },
+  "lines": [
+    {
+      "id": "A1_01",
+      "scene": "act1",
+      "para": 1,
+      "text": "From any paper. To a cinema-grade explainer.",
+      "say": "From any paper. To a cinema-grade explainer.",
+      "ev": "Act 1 Cold Open",
+      "gap": 0.28
+    },
+    {
+      "id": "A1_02",
+      "scene": "act1",
+      "para": 1,
+      "text": "Meet Gemini Paper Studio — an autonomous scientific film studio built end-to-end on the Google AI Suite.",
+      "say": "Meet Gemini Paper Studio, an autonomous scientific film studio built end-to-end on the Google AI Suite.",
+      "ev": "Act 1 Hero Reveal",
+      "gap": 0.2
+    },
+    {
+      "id": "A1_03",
+      "scene": "act1",
+      "para": 1,
+      "text": "Drop in a PDF, an arXiv ID, or a title, and watch Google AI turn dense research into a verified, broadcast-ready film.",
+      "say": "Drop in a PDF, an arXiv ID, or a title, and watch Google AI turn dense research into a verified, broadcast-ready film.",
+      "ev": "Act 1 Hero Reveal",
+      "gap": 0.28
+    },
+    {
+      "id": "A2_01",
+      "scene": "act2",
+      "para": 2,
+      "text": "It begins in Google Antigravity with a two-step Agentic Resolver.",
+      "say": "It begins in Google Antigravity with a two-step Agentic Resolver.",
+      "ev": "Act 2 Agentic Resolver (ui_resolver.png)",
+      "gap": 0.18
+    },
+    {
+      "id": "A2_02",
+      "scene": "act2",
+      "para": 2,
+      "text": "Enter DuoDiscover, arXiv 2610.17184, and DeepMind Paper Finder fetches the full manuscript while Paper Processing decomposes all 35 pages into text, figure crops, and 3D layout geometry.",
+      "say": "Enter DuoDiscover, arXiv 2610.17184, and DeepMind Paper Finder fetches the full manuscript while Paper Processing decomposes all 35 pages into text, figure crops, and 3D layout geometry.",
+      "ev": "Act 2 DeepMind Paper Finder & Processing",
+      "gap": 0.22
+    },
+    {
+      "id": "A2_03",
+      "scene": "act2",
+      "para": 3,
+      "text": "DeepMind Dataset Curator extracts every benchmark and ablation with verbatim PDF provenance.",
+      "say": "DeepMind Dataset Curator extracts every benchmark and ablation with verbatim PDF provenance.",
+      "ev": "Act 2 DeepMind Dataset Curator (ui_provenance.png)",
+      "gap": 0.18
+    },
+    {
+      "id": "A2_04",
+      "scene": "act2",
+      "para": 3,
+      "text": "Fourteen of fourteen core facts lock directly onto source bounding boxes — zero hallucinations, 100 percent auditable.",
+      "say": "Fourteen of fourteen core facts lock directly onto source bounding boxes: zero hallucinations, 100 percent auditable.",
+      "ev": "Act 2 Provenance Verification (14/14)",
+      "gap": 0.28
+    },
+    {
+      "id": "A3_01",
+      "scene": "act3",
+      "para": 4,
+      "text": "With ground truth locked, Gemini 4 directs a swarm of six parallel specialist agents — scripting, intro, method, 3D stages, results, and quality control.",
+      "say": "With ground truth locked, Gemini 4 directs a swarm of six parallel specialist agents: scripting, intro, method, 3D stages, results, and quality control.",
+      "ev": "Act 3 Gemini 4 Parallel Swarm",
+      "gap": 0.18
+    },
+    {
+      "id": "A3_02",
+      "scene": "act3",
+      "para": 4,
+      "text": "DeepMind Citation Checker audits references in real time as calibrated live timers track every stage.",
+      "say": "DeepMind Citation Checker audits references in real time as calibrated live timers track every stage.",
+      "ev": "Act 3 Citation Checker",
+      "gap": 0.22
+    },
+    {
+      "id": "A3_03",
+      "scene": "act3",
+      "para": 5,
+      "text": "Gemini 3.8 Flash TTS voices 56 natural English clips by paragraph, aligned to the character.",
+      "say": "Gemini 3.8 Flash TTS voices 56 natural English clips by paragraph, aligned to the character.",
+      "ev": "Act 3 Gemini 3.8 Flash TTS (ui_voice.png)",
+      "gap": 0.18
+    },
+    {
+      "id": "A3_04",
+      "scene": "act3",
+      "para": 5,
+      "text": "Lyria scores the adaptive soundtrack, while Nano Banana Pro and Google Flow stand ready on Google AI Ultra.",
+      "say": "Lyria scores the adaptive soundtrack, while Nano Banana Pro and Google Flow stand ready on Google AI Ultra.",
+      "ev": "Act 3 Lyria + Nano Banana Pro + Google Flow",
+      "gap": 0.28
+    },
+    {
+      "id": "A4_01",
+      "scene": "act4",
+      "para": 6,
+      "text": "Now step through the WebGL Stage Sandbox into real DuoDiscover footage.",
+      "say": "Now step through the WebGL Stage Sandbox into real DuoDiscover footage.",
+      "ev": "Act 4 Sandbox Entry (ui_sandbox.png)",
+      "gap": 0.18
+    },
+    {
+      "id": "A4_02",
+      "scene": "act4",
+      "para": 6,
+      "text": "Paper Figures lift straight off the flat PDF into 3D space — watch DuoDiscover's fast inner loop hill-climb a yardstick in seconds while the slow outer loop confirms true gains.",
+      "say": "Paper Figures lift straight off the flat PDF into 3D space: watch DuoDiscover's fast inner loop hill-climb a yardstick in seconds while the slow outer loop confirms true gains.",
+      "ev": "Act 4 Paper Figures -> 3D Stage (clips/loops3d)",
+      "gap": 0.22
+    },
+    {
+      "id": "A4_03",
+      "scene": "act4",
+      "para": 7,
+      "text": "Now see six real 2D and 3D modules running simultaneously on one luminous canvas.",
+      "say": "Now see six real 2D and 3D modules running simultaneously on one luminous canvas.",
+      "ev": "Act 4 6-Screen Simultaneous 2D/3D Motion Wall (BentoWall6)",
+      "gap": 0.18
+    },
+    {
+      "id": "A4_04",
+      "scene": "act4",
+      "para": 7,
+      "text": "Triple-zoom paper highlights, state-space climbers, dual 3D loops, the bottom-up autonomous fleet, the vLLM fidelity chamber, and Kendall's tau rank validation — all moving in lockstep.",
+      "say": "Triple-zoom paper highlights, state-space climbers, dual 3D loops, the bottom-up autonomous fleet, the vLLM fidelity chamber, and Kendall's tau rank validation, all moving in lockstep.",
+      "ev": "Act 4 6-Screen Wall Roll Call (abstract, method2d, loops3d, fleet3d, vllm3d, fidelity3d)",
+      "gap": 0.22
+    },
+    {
+      "id": "A4_05",
+      "scene": "act4",
+      "para": 7,
+      "text": "Zoom straight into the 17-board verified results wall: 15.02x on SWE-fficiency, 1.92x on vLLM, and plus 6.31 percent overall IPC on CPU microarchitecture.",
+      "say": "Zoom straight into the 17-board verified results wall: 15.02 times on SWE-fficiency, 1.92 times on vLLM, and plus 6.31 percent overall IPC on CPU microarchitecture.",
+      "ev": "Act 4 17-Board Results Wall (clips/results)",
+      "gap": 0.18
+    },
+    {
+      "id": "A4_06",
+      "scene": "act4",
+      "para": 7,
+      "text": "Twelve synchronized visual modules, three WebGL stages, every frame locked to the spoken word.",
+      "say": "Twelve synchronized visual modules, three WebGL stages, every frame locked to the spoken word.",
+      "ev": "Act 4 Climax Summary",
+      "gap": 0.28
+    },
+    {
+      "id": "A5_01",
+      "scene": "act5",
+      "para": 8,
+      "text": "Back in Gemini Paper Studio, the finished nine-minute, forty-second 1080p film plays live inside the theater.",
+      "say": "Back in Gemini Paper Studio, the finished nine-minute, forty-second 1080p film plays live inside the theater.",
+      "ev": "Act 5 Studio Theater (ui_theater_light.png)",
+      "gap": 0.18
+    },
+    {
+      "id": "A5_02",
+      "scene": "act5",
+      "para": 8,
+      "text": "Sweep seamlessly between Google Clean Light and Material 3 Dark with live stage telemetry.",
+      "say": "Sweep seamlessly between Google Clean Light and Material 3 Dark with live stage telemetry.",
+      "ev": "Act 5 PrismWipe Light to Dark (ui_theater_dark.png)",
+      "gap": 0.18
+    },
+    {
+      "id": "A5_03",
+      "scene": "act5",
+      "para": 8,
+      "text": "Need a sharper opening or different pacing? Type a note in the Director Feedback Bar to re-cue and re-render.",
+      "say": "Need a sharper opening or different pacing? Type a note in the Director Feedback Bar to re-cue and re-render.",
+      "ev": "Act 5 Director Feedback Bar",
+      "gap": 0.22
+    },
+    {
+      "id": "A5_04",
+      "scene": "act5",
+      "para": 9,
+      "text": "Vertex AI Gemini Review verifies minus 14.11 LUFS loudness, 7.9 percent static frames, and zero language leaks.",
+      "say": "Vertex AI Gemini Review verifies minus 14.11 LUFS loudness, 7.9 percent static frames, and zero language leaks.",
+      "ev": "Act 5 Vertex AI Gemini Review QC",
+      "gap": 0.18
+    },
+    {
+      "id": "A5_05",
+      "scene": "act5",
+      "para": 9,
+      "text": "Delivered with synced subtitles and 16-by-9 and 3-by-4 covers.",
+      "say": "Delivered with synced subtitles and 16-by-9 and 3-by-4 covers.",
+      "ev": "Act 5 Covers & Delivery",
+      "gap": 0.28
+    },
+    {
+      "id": "A6_01",
+      "scene": "act6",
+      "para": 10,
+      "text": "One unified creative stack, powered end-to-end by Google AI.",
+      "say": "One unified creative stack, powered end-to-end by Google AI.",
+      "ev": "Act 6 Google AI Suite Bento Wall",
+      "gap": 0.18
+    },
+    {
+      "id": "A6_02",
+      "scene": "act6",
+      "para": 10,
+      "text": "Gemini 4, Google Antigravity, DeepMind Scientific Literature, Gemini 3.8 Flash TTS, Vertex AI, Lyria, Nano Banana Pro, Google Flow, and Google AI Ultra.",
+      "say": "Gemini 4, Google Antigravity, DeepMind Scientific Literature, Gemini 3.8 Flash TTS, Vertex AI, Lyria, Nano Banana Pro, Google Flow, and Google AI Ultra.",
+      "ev": "Act 6 Google AI Suite Roll Call",
+      "gap": 0.25
+    },
+    {
+      "id": "A6_03",
+      "scene": "act6",
+      "para": 11,
+      "text": "Gemini Paper Studio. Paper in. Cinema out.",
+      "say": "Gemini Paper Studio. Paper in. Cinema out.",
+      "ev": "Act 6 Hero Lockup",
+      "gap": 0.22
+    },
+    {
+      "id": "A6_04",
+      "scene": "act6",
+      "para": 11,
+      "text": "Ready today in Antigravity and the agy CLI.",
+      "say": "Ready today in Antigravity and the agy CLI.",
+      "ev": "Act 6 Closing Lockup",
+      "gap": 1.2
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "total_input_records": 14,
+  "verified_records": 14,
+  "rejected_records": 0,
+  "ungrounded_field_counts": {
+    "fact_id": 14,
+    "category": 14,
+    "metric": 14,
+    "baseline": 5,
+    "benchmark": 12
+  },
+  "failures": []
+}

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>paper-studio stage</title>
+<link rel="stylesheet" href="/ps/engine/node_modules/katex/dist/katex.min.css">
+<style>
+  @font-face { font-family: GSans; src: url(/assets/fonts/ofl/NotoSansSC-VF.ttf); font-weight: 100 900; }
+  @font-face { font-family: GSans; src: url(/assets/fonts/ofl/Inter-VF.ttf); font-weight: 100 900; unicode-range: U+0000-024F, U+2000-206F, U+20AC, U+2190-21FF, U+2200-22FF; }
+  @font-face { font-family: GSerif; src: url(/assets/fonts/ofl/NotoSerifSC-VF.ttf); font-weight: 200 900; }
+  @font-face { font-family: GSerif; src: url(/assets/fonts/ofl/SourceSerif4-VF.ttf); font-weight: 200 900; unicode-range: U+0000-024F, U+2000-206F, U+0370-03FF; }
+  @font-face { font-family: GNum; src: url(/assets/fonts/ofl/Inter-VF.ttf); font-weight: 100 900; }
+  /* 2026-11-01: Latin letter + combining mark (V̂, v̂) drawn by Inter as one cluster; GSans sends U+0300–036F to a fallback font and the hat drifts */
+  @font-face { font-family: GLatin; src: url(/assets/fonts/ofl/Inter-VF.ttf); font-weight: 100 900; }
+  @font-face { font-family: GMono; src: url(/assets/fonts/ofl/JetBrainsMono-VF.ttf); font-weight: 100 800; }
+  :root {
+    --bg0: #191512; --bg1: #0b0a09;
+    --ink: #f3eee5; --mute: #a59d91; --line: #8d877c;
+    --hl: #ffd84a; --cheap: #3fd0c4; --true: #ffaa3c; --orch: #b48cff; --ok: #4fd68a; --bad: #ff6159;
+    --glass: rgba(22, 19, 17, 0.84); --edge: rgba(255, 255, 255, 0.09);
+    --node: rgba(250, 248, 242, 0.96); --paper: #fbfaf5;
+  }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg1); }
+  body { font-family: GSans, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden; perspective: 2600px; perspective-origin: 960px 540px;
+    background: radial-gradient(1500px 900px at 46% 38%, #2a231d 0%, #1a1613 45%, #0c0a09 100%); }
+  /* desk light: one warm pool, static (cheap to encode) */
+  #stage::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(900px 640px at 30% 18%, rgba(255, 196, 120, 0.06), transparent 70%),
+                radial-gradient(1400px 1000px at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.45) 100%); }
+  #world { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform-style: preserve-3d; }
+  #scr { position: absolute; inset: 0; pointer-events: none; }
+  /* scrims: keep the top bar and the source line readable when a page fills the screen (static, cheap to encode) */
+  #scr::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 150px;
+    background: linear-gradient(rgba(12, 10, 9, 0.9), rgba(12, 10, 9, 0.55) 55%, rgba(12, 10, 9, 0)); }
+  #scr::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 120px;
+    background: linear-gradient(rgba(12, 10, 9, 0), rgba(12, 10, 9, 0.55) 55%, rgba(12, 10, 9, 0.85)); }
+
+  .board { position: absolute; }
+  .board.sheet { background: var(--paper); border-radius: 3px;
+    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55), 0 8px 22px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.18); }
+  .board-svg, .board-svg svg { position: absolute; left: 0; top: 0; display: block; }
+  .board-ov, .board-ovs { position: absolute; left: 0; top: 0; overflow: visible; }
+  .board-ov { width: 100%; height: 100%; }
+  .anchor { position: absolute; }
+  .marker { position: absolute; mix-blend-mode: multiply; border-radius: 2px 5px 3px 6px; transform: skewX(-6deg); }
+  .spot { position: absolute; border-radius: 6px; box-shadow: 0 0 0 4000px rgba(24, 20, 17, 0.62); }
+
+  /* screen layer */
+  .subs { position: absolute; left: 0; right: 0; top: 982px; text-align: center; }
+  .subs span { display: inline-block; padding: 9px 26px 11px; border-radius: 12px; background: rgba(12, 11, 10, 0.78);
+    font: 600 38px/1.3 GSans; letter-spacing: 0.02em; color: #fffaf0; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); }
+  .chap { position: absolute; left: 56px; top: 34px; display: flex; align-items: center; gap: 22px; font: 500 22px/1 GSans; }
+  .chap-title { font: 800 24px/1 GSans; letter-spacing: 0.01em; color: var(--ink); padding-right: 18px; border-right: 1px solid var(--edge); }
+  .chap-step { --on: 0; display: flex; align-items: center; gap: 9px; color: rgb(from var(--ink) r g b / calc(0.38 + 0.62 * var(--on))); }
+  .chap-n { width: 26px; height: 26px; border-radius: 13px; display: grid; place-items: center; font: 700 15px/1 GNum;
+    background: rgb(from var(--hl) r g b / calc(var(--on))); color: rgb(from #1a1409 r g b / calc(var(--on))); box-shadow: inset 0 0 0 1.5px rgb(from var(--ink) r g b / calc(0.35 * (1 - var(--on)))); }
+  .strip { position: absolute; right: 52px; top: 30px; display: flex; align-items: center; gap: 14px; }
+  .strip-label { font: 600 18px/1 GNum; color: var(--mute); min-width: 74px; text-align: right; }
+  .strip-row { display: flex; gap: 3px; }
+  .thumb { --on: 0; width: 15px; height: 21px; background-color: #3a342e; background-size: cover; border-radius: 1.5px;
+    opacity: calc(0.28 + 0.72 * var(--on)); transform: translateY(calc(-4px * var(--on))) scale(calc(1 + 0.35 * var(--on)));
+    box-shadow: 0 0 0 calc(1.6px * var(--on)) var(--hl); }
+  .thumb.ref { filter: grayscale(1) brightness(0.8); }
+  .thumb.app { filter: sepia(0.25); }
+  .src { position: absolute; left: 56px; top: 1044px; font: 500 18px/1 GSans; color: #8f877b; display: flex; gap: 14px; }
+  .src-ref { color: #ddd4c6; }
+  .card { position: absolute; background: var(--glass); border: 1px solid var(--edge); border-radius: 18px; padding: 22px 26px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); backdrop-filter: blur(12px); }
+  .card h3 { margin: 0 0 10px; font: 800 30px/1.2 GSans; }
+  .card .k { font: 500 19px/1.3 GSans; color: var(--mute); letter-spacing: 0.04em; }
+  .card .v { font: 700 25px/1.35 GSans; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; font: 600 21px/1 GSans;
+    background: rgba(255, 255, 255, 0.07); border: 1px solid var(--edge); margin: 4px 6px 4px 0; white-space: nowrap; }
+  .chip i { width: 9px; height: 9px; border-radius: 5px; display: inline-block; }
+  .flyer { position: absolute; transform-origin: 0 0; }
+  .symbar { position: absolute; left: 1520px; top: 132px; width: 356px; background: var(--glass); border: 1px solid var(--edge);
+    border-radius: 18px; padding: 16px 18px 10px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+  .symbar-h { font: 700 18px/1 GSans; color: var(--mute); letter-spacing: 0.16em; margin-bottom: 10px; }
+  .sym { --pulse: 0; display: flex; align-items: baseline; gap: 14px; padding: 9px 10px; border-radius: 10px; overflow: hidden;
+    background: rgb(from var(--hl) r g b / calc(0.16 * var(--pulse))); }
+  .sym-s { font: italic 600 30px/1.1 GSerif; color: var(--hl); min-width: 58px; white-space: nowrap; }
+  .sym-m { font: 500 18.5px/1.35 GSans; color: var(--ink); }
+  .sym-ghost { position: absolute; left: 0; top: 0; width: 330px; background: var(--glass); border: 1px solid rgba(255, 216, 74, 0.5); }
+  .numpop { position: absolute; padding: 10px 22px 12px; border-radius: 16px; background: rgba(255, 216, 74, 0.96); color: #1d1608;
+    font: 800 64px/1 GNum; letter-spacing: -0.01em; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5); white-space: nowrap; }
+  .numpop small { font: 700 26px/1 GSans; margin-left: 8px; }
+  .numpop.cyan { background: rgba(63, 208, 196, 0.96); }
+  .note { position: absolute; font: 500 18px/1.3 GSans; color: var(--mute); }
+  .tag { position: absolute; padding: 6px 12px; border-radius: 8px; font: 700 20px/1 GSans; color: #15110b; white-space: nowrap; }
+  .gl { font-family: GSans; font-weight: 700; }
+  .gs { font-family: GSans; font-weight: 500; }
+  .gt { font-family: GSans; font-weight: 800; }
+  .gm { font-family: GSerif; font-style: italic; font-weight: 600; }
+  .scrsvg { position: absolute; left: 0; top: 0; overflow: visible; }
+  .fade-cover { position: absolute; inset: 0; background: var(--bg1); }
+  .band { position: absolute; }
+  /* ---------- Liquid Glass ---------- */
+  .glass { position: absolute; }
+  .lqg { isolation: isolate; overflow: hidden;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.36), 0 3px 10px rgba(0, 0, 0, 0.22),
+      inset 0 1.2px 0.5px rgba(255, 255, 255, 0.6), inset 0 -1px 1px rgba(255, 255, 255, 0.14), inset 0 0 26px rgba(255, 255, 255, 0.07); }
+  .lqg::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.3px; pointer-events: none; z-index: 2;
+    background: linear-gradient(140deg, rgba(255,255,255,.85), rgba(255,255,255,.12) 32%, rgba(255,255,255,0) 55%, rgba(255,255,255,.18) 80%, rgba(255,255,255,.55));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  .lqg::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+    background: radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,.16), transparent 55%); }
+  .lqg > * { position: relative; z-index: 3; }
+  .lqg > .glass { position: absolute; }
+  .lqg-dark { background: linear-gradient(180deg, rgba(38, 34, 31, 0.38), rgba(18, 16, 14, 0.5)); color: #fff; }
+  .lqg-light { background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.18)); color: #111; }
+  /* ---------- glass theme (v2): ambient colour light, floating paper, Apple-style type ---------- */
+  body.gt #stage { background:
+      radial-gradient(1000px 760px at 12% 18%, rgba(10, 132, 255, 0.30), transparent 62%),
+      radial-gradient(900px 760px at 88% 22%, rgba(191, 90, 242, 0.24), transparent 62%),
+      radial-gradient(1000px 820px at 72% 96%, rgba(48, 209, 220, 0.18), transparent 62%),
+      radial-gradient(760px 640px at 16% 92%, rgba(255, 159, 10, 0.12), transparent 62%),
+      linear-gradient(180deg, #0b0d14, #06070b); }
+  body.gt #stage::after { background: radial-gradient(1500px 1000px at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.4) 100%); }
+  body.gt .board.sheet { border-radius: 14px; box-shadow: 0 50px 120px rgba(0, 0, 0, 0.55), 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08); }
+  body.gt #scr::before, body.gt #scr::after { display: none; }
+  .h-xl { font: 750 76px/1.04 GSans; letter-spacing: -0.025em; color: #fff; }
+  .h-l { font: 700 46px/1.12 GSans; letter-spacing: -0.02em; color: #fff; }
+  .t-m { font: 500 26px/1.45 GSans; color: rgba(255, 255, 255, 0.78); }
+  .t-s { font: 600 22px/1.3 GSans; color: rgba(255, 255, 255, 0.72); letter-spacing: 0.02em; }
+  .kx .katex { font-size: 1em; color: #fff; }
+  .kx .katex .term { display: inline-block; }
+  .gchip { display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px; border-radius: 999px; font: 650 22px/1.1 GSans; color: #fff;
+    background: rgba(255,255,255,.09); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), inset 0 1px 0 rgba(255,255,255,.18); white-space: nowrap; }
+  .gchip i { width: 10px; height: 10px; border-radius: 5px; display: inline-block; box-shadow: 0 0 10px currentColor; }
+  .gchip.bare { background: none; box-shadow: none; padding: 0; }
+  /* v3: real subscripts in subtitles / labels (g_T -> g<sub>T</sub>), schematic notes at the 18 px / 0.7 floor */
+  #scr sub, .gsub sub { font-size: 0.64em; line-height: 0; vertical-align: -0.24em; margin-left: 0.02em; }
+  .schem { font: 500 19px/1.25 GSans; color: rgba(255, 255, 255, 0.74); letter-spacing: 0.01em; white-space: nowrap; }
+  .schem b { color: #ffd60a; font-weight: 650; }
+  .difrow { display: flex; align-items: center; gap: 16px; margin-top: 18px; font: 650 27px/1.25 GSans; color: #fff; }
+  .difn { width: 40px; height: 40px; border-radius: 20px; display: grid; place-items: center; font: 800 22px/1 GNum; color: #111; background: #ff9f0a; box-shadow: 0 0 20px rgba(255,159,10,.6); flex: none; }
+  .cnum { font: 800 72px/1 GNum; text-shadow: 0 0 30px currentColor; }
+  .steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; }
+  .steps .arr { color: rgba(255,255,255,.55); font: 600 22px GSans; }
+  .kdot { width: 16px; height: 16px; border-radius: 8px; }
+  .exr { display: flex; gap: 16px; align-items: baseline; margin-top: 18px; }
+  .exr span { font: 600 22px/1 GSans; color: rgba(255,255,255,.7); width: 124px; flex: none; }
+  .exr b { font: 700 28px/1.2 GSans; color: #fff; }
+  .bars2 { margin-top: 30px; display: grid; gap: 16px; }
+  .b2 { display: grid; grid-template-columns: 180px 1fr 120px; align-items: center; gap: 14px; font: 600 22px/1 GSans; color: rgba(255,255,255,.78); }
+  .b2 .bt { display: block; height: 22px; border-radius: 11px; width: 0; box-shadow: 0 0 18px currentColor; }
+  .b2 em { font: 800 24px/1 GNum; color: #fff; font-style: normal; }
+  .ambar { margin-top: 22px; height: 46px; border-radius: 14px; background: rgba(255,255,255,.07); display: flex; overflow: hidden; }
+  .ambar i { display: block; height: 100%; }
+  .ambar .am1 { background: linear-gradient(90deg, rgba(255,255,255,.28), rgba(255,255,255,.18)); }
+  .ambar .am2 { background: #30d1dc; box-shadow: 0 0 20px #30d1dc; }
+  .amres { margin-top: 14px; font: 800 40px/1 GNum; color: #30d1dc; text-shadow: 0 0 20px rgba(48,209,220,.6); }
+  .rchips { height: 150px; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 12px 14px; padding: 0 30px; }
+  .rchips .gchip { font: 700 24px/1.1 GSans; padding: 12px 20px; }
+  .rrow2 { display: flex; gap: 14px; align-items: center; margin-top: 14px; font: 650 25px/1.2 GSans; color: #fff; }
+  .rrow2 .ck { font: 800 26px/1 GSans; }
+  .flow { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; align-items: flex-start; }
+  .flow .gchip { font: 650 22px/1.25 GSans; white-space: normal; }
+  .steps6 { display: grid; gap: 10px; margin-top: 14px; }
+  .s6 { font: 700 24px/1.2 GSans; color: #fff; padding-left: 16px; border-left: 4px solid var(--c); }
+  body.gt .lane-chip { background: rgba(255,255,255,.07); }
+  body.gt .fleet-h { color: #fff; }
+  .lg-clear { background: rgba(255, 255, 255, 0.03); box-shadow: 0 14px 36px rgba(0,0,0,.22), inset 0 1px 0.5px rgba(255,255,255,.7), inset 0 -1px 1px rgba(255,255,255,.2); }
+  .condtag { position: absolute; left: 56px; top: 84px; padding: 7px 14px; border-radius: 8px; font: 600 19px/1 GSans;
+    color: #e9e2d6; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--edge); }
+  .ptag { position: absolute; padding: 2px 5px 3px; border-radius: 3px; font: 800 9.5px/1.15 GSans; color: #120e08; white-space: nowrap; }
+  .excard-h { font: 600 19px/1.2 GSans; color: var(--mute); margin-bottom: 8px; }
+  .excard-h b { color: var(--hl); font-weight: 800; }
+  .exrow { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; overflow: hidden; border-top: 1px solid rgba(255,255,255,.06); }
+  .exrow span { font: 600 17px/1.3 GSans; color: var(--mute); min-width: 52px; }
+  .exrow b { font: 700 20px/1.35 GSans; color: var(--ink); }
+  .exstep { display: flex; gap: 10px; align-items: center; font: 700 21px/1.3 GSans; padding: 7px 0; }
+  .exstep i { width: 12px; height: 12px; border-radius: 6px; flex: none; }
+  .fleet-h { position: absolute; left: 44px; top: 34px; font: 800 32px/1 GSans; }
+  .fleet-h span { font: 600 22px/1 GSans; color: var(--mute); margin-left: 10px; }
+  .fleet-orch { position: absolute; left: 610px; top: 96px; width: 200px; padding: 16px 0; text-align: center; border-radius: 14px;
+    font: 800 28px/1 GSans; color: #1a1030; background: var(--orch); box-shadow: 0 10px 30px rgba(180,140,255,.25); }
+  .lane { position: absolute; left: 60px; right: 60px; height: 84px; display: flex; align-items: center; gap: 26px; }
+  .lane-n { width: 150px; font: 700 26px/1 GSans; }
+  .lane-chip { padding: 12px 20px; border-radius: 999px; font: 700 23px/1 GSans; background: rgba(255,255,255,.07); border: 1px solid var(--edge); min-width: 150px; text-align: center; }
+  .lane-track { flex: 1; height: 3px; background: linear-gradient(90deg, rgba(255,255,255,.22), rgba(255,255,255,.04)); border-radius: 2px; }
+  .lane-x { position: absolute; right: 30px; padding: 8px 14px; border-radius: 8px; background: var(--bad); color: #1b0a08; font: 800 22px/1 GSans; }
+  .lane-new .lane-n { color: var(--ok); }
+  .solcard { position: absolute; left: 0; top: 0; padding: 12px 18px; border-radius: 12px; background: var(--hl); color: #1d1608; font: 800 23px/1.2 GSans; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  .solcard small { display: block; font: 650 18px/1.3 GSans; color: #4a3c18; margin-top: 3px; }
+  .brief-dot { position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 11px; background: var(--orch); box-shadow: 0 0 18px rgba(180,140,255,.8); }
+  .rrow { display: flex; align-items: center; gap: 16px; margin: 8px 0; }
+  .rrow .k { width: 130px; flex: none; }
+  .lg { display: flex; align-items: center; gap: 12px; font: 600 22px/1.3 GSans; margin-top: 10px; }
+  .lg i { width: 34px; height: 5px; border-radius: 3px; flex: none; }
+  .clockv { font: 600 26px/1 GSans; color: var(--mute); margin-top: 8px; }
+  .clockv b { font: 800 62px/1 GNum; color: var(--ink); margin-right: 6px; }
+  .res { display: grid; grid-template-columns: 18px 1fr auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 6px 0; }
+  .res i { width: 14px; height: 14px; border-radius: 7px; grid-row: span 2; }
+  .res span { font: 700 22px/1.2 GSans; }
+  .res b { font: 800 46px/1 GNum; grid-row: span 2; }
+  .res em { font: 500 18px/1.2 GSans; color: var(--mute); font-style: normal; }
+  .res.r2 { border-top: 1px solid rgba(255,255,255,.08); margin-top: 6px; padding-top: 12px; }
+  .strip2 { position: absolute; backdrop-filter: blur(14px); background: rgba(20, 17, 15, 0.9); border: 1px solid var(--edge); border-radius: 18px; padding: 18px 20px 14px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+  .strip2 .k { font: 600 20px/1.2 GSans; color: var(--mute); margin-bottom: 10px; }
+  .chip.abl { --on: 0; --bad: 0; --off: 0; font-size: 22px; padding: 10px 16px;
+    background: rgb(from var(--hl) r g b / calc(0.92 * var(--on) * (1 - var(--bad)))); color: rgb(from #1b1408 r g b / calc(var(--on)));
+    box-shadow: inset 0 0 0 calc(2px * var(--bad)) var(--bad); }
+  .chip.abl { color: color-mix(in srgb, #1b1408 calc(100% * var(--on)), var(--ink)); }
+  .chip.abl[style*="--bad: 1"], .chip.abl[style*="--bad:1"] { }
+  .strip2 .chip.abl { text-decoration: none; }
+  .downnote { margin-top: 10px; font: 600 22px/1.3 GSans; color: var(--bad); }
+</style>
+</head>
+<body>
+<!-- v3: optional WebGL "paper as stage" layer (engine/stage3d.js). Hidden unless a film builds a Stage3D;
+     three / postprocessing come read-only from the game-theory engine's node_modules (route /gtv2/ in render.mjs). -->
+<script type="importmap">
+{ "imports": {
+  "three": "/gtv2/node_modules/three/build/three.module.js",
+  "three/addons/": "/gtv2/node_modules/three/examples/jsm/",
+  "postprocessing": "/gtv2/node_modules/postprocessing/build/index.js"
+} }
+</script>
+<div id="stage"><div id="world"></div><canvas id="gl" width="1920" height="1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;display:none"></canvas></div>
+<div id="scr"></div>
+<script type="module">
+  import { updaters, FRAME, Cues, SFX } from '/ps/engine/core.js';
+  import { Camera } from '/ps/engine/camera.js';
+  import { SHUTTER } from '/ps/engine/shutter.js';
+  import '/ps/engine/glass.js';
+  const q = new URLSearchParams(location.search);
+  const film = q.get('film');
+  try {
+    const base = '/ps/' + film.replace(/\/[^/]+$/, '');
+    const vo = q.get('vo') || 'vo';
+    const align = await (await fetch(base + '/' + vo + '/align.json').catch(() => null))?.json?.().catch(() => null)
+      || await (await fetch(base + '/' + vo + '/timeline.json')).json();
+    const cues = new Cues(align);
+    const world = document.getElementById('world'), scr = document.getElementById('scr');
+    const cam = new Camera(world);
+    updaters.push(t => cam.apply(t));
+    const mod = await import('/ps/' + film);
+    const info = await mod.default({ world, scr, cam, cues, base, canvas: document.getElementById('gl'), stage: document.getElementById('stage') });
+    await document.fonts.ready;
+    window.__info = { duration: info.duration, fps: 30, sfx: SFX, music: info.music || null, subs: info.subs || [], chapters: info.chapters || [], warm: info.warm || [] };
+    window.__seek = t => { FRAME.dirty = false; for (const f of updaters) f(t); return FRAME.dirty; };
+    // ---- motion blur (render.mjs --blur): screen-px motion of the cameras inside a shutter [a, b], and sub-frame seeks
+    const stages3d = new Set();
+    window.__motionInit = async () => {                 // films with a Stage3D: register the stages to read their camera tracks
+      if (!performance.getEntriesByName(location.origin + '/ps/engine/stage3d.js').length) return 0;
+      const P = (await import('/ps/engine/stage3d.js')).Stage3D?.prototype;
+      if (P && !P.__mb) { const up = P.update; P.update = function (t) { stages3d.add(this); return up.call(this, t); }; P.__mb = true; }
+      return 1;
+    };
+    const domPx = (a, b) => {
+      const p = cam.pose(a), q = cam.pose(b);
+      return Math.hypot(p.x - q.x, p.y - q.y) * (p.z + q.z) / 2 + 960 * Math.abs(Math.log(p.z / q.z))
+        + 9 * (Math.abs(p.rx - q.rx) + Math.abs(p.ry - q.ry)) + 17 * Math.abs(p.rz - q.rz);
+    };
+    const s3Px = (s, a, b) => {
+      const inWin = t => (s.win || []).some(([x, y]) => t >= x && t < y);
+      if (inWin(a) !== inWin(b)) return -1;            // the stage switches on / off inside the shutter: a cut
+      if (!inWin(a)) return 0;
+      if (!s.poseAt && s._buildPose) s._buildPose();
+      if (!s.poseAt) return 0;
+      const p = s.poseAt(a), q = s.poseAt(b), k = 2600 / ((p.dist + q.dist) / 2);
+      return Math.hypot(p.u - q.u, p.v - q.v, p.h - q.h) * k + 960 * Math.abs(Math.log(p.dist / q.dist))
+        + 17 * (Math.abs(p.tilt - q.tilt) + Math.abs(p.yaw - q.yaw)) + 960 * Math.abs(p.fov - q.fov) / p.fov;
+    };
+    /** largest camera motion (screen px) during [a, b]; -1 = a hard cut inside it (never blend across a cut) */
+    window.__motion = (a, b) => {
+      if (cam.segs.some(s => s.t1 <= s.t0 && s.t0 > a && s.t0 <= b)) return -1;
+      let m = domPx(a, b);
+      for (const s of stages3d) { const v = s3Px(s, a, b); if (v < 0) return -1; m = Math.max(m, v); }
+      return m > 400 ? -1 : m;                           // faster than any flight: treat as a cut
+    };
+    /** seek a sub-frame time ts of frame t: everything moves to ts, subtitles keep frame t (no ghosted subtitle) */
+    window.__seekSub = (ts, t) => { SHUTTER.frame = t; try { return window.__seek(ts); } finally { SHUTTER.frame = null; } };
+    window.__seek(0);
+    window.__ready = true;
+  } catch (e) { window.__error = String(e && e.stack || e); console.error(e); }
+</script>
+</body>
+</html>

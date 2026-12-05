@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+  <title>Gemini Paper Studio — 3-Min Product Launch Film Stage</title>
+  <link rel="stylesheet" href="/lf/styles.css" />
+</head>
+<body>
+  <div id="stage">
+    <div class="kf-aurora" id="kfAurora" aria-hidden="true">
+      <div class="kf-aurora-orb" id="orbA" style="width:940px;height:940px;left:-220px;top:-260px;background:radial-gradient(circle,rgba(66,133,244,0.30),transparent 70%);"></div>
+      <div class="kf-aurora-orb" id="orbB" style="width:880px;height:880px;right:-200px;bottom:-260px;background:radial-gradient(circle,rgba(155,114,203,0.26),transparent 70%);"></div>
+      <div class="kf-aurora-orb" id="orbC" style="width:760px;height:760px;left:640px;top:140px;background:radial-gradient(circle,rgba(217,101,112,0.14),transparent 70%);"></div>
+      <div class="kf-aurora-orb" id="orbD" style="width:740px;height:740px;left:140px;bottom:-220px;background:radial-gradient(circle,rgba(52,168,83,0.15),transparent 70%);"></div>
+      <div class="kf-aurora-dots" id="kfDotMatrix"></div>
+      <div class="kf-aurora-grid"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { loadCues, createContext, createSubtitles } from '/lf/engine.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const filmPath = params.get('film') || '/lf/film.js';
+    const voDir = params.get('vo') || 'vo';
+
+    (async () => {
+      try {
+        await document.fonts.ready;
+        const stageEl = document.getElementById('stage');
+        const cues = await loadCues(voDir);
+        const ctx = createContext(stageEl, cues, { voDir });
+
+        // Subtle continuous ambient aurora & dot-matrix parallax drift
+        const orbA = document.getElementById('orbA');
+        const orbB = document.getElementById('orbB');
+        const orbC = document.getElementById('orbC');
+        const orbD = document.getElementById('orbD');
+        const dots = document.getElementById('kfDotMatrix');
+        ctx.on((t) => {
+          const a = t * 0.24;
+          if (orbA) orbA.style.transform = `translate3d(${(Math.sin(a) * 70).toFixed(1)}px, ${(Math.cos(a * 0.8) * 48).toFixed(1)}px, 0)`;
+          if (orbB) orbB.style.transform = `translate3d(${(Math.cos(a * 0.9) * -65).toFixed(1)}px, ${(Math.sin(a * 0.7) * 52).toFixed(1)}px, 0)`;
+          if (orbC) orbC.style.transform = `translate3d(${(Math.sin(a * 0.6 + 1.2) * 55).toFixed(1)}px, ${(Math.cos(a * 0.5) * -40).toFixed(1)}px, 0)`;
+          if (orbD) orbD.style.transform = `translate3d(${(Math.cos(a * 0.75) * 50).toFixed(1)}px, ${(Math.sin(a * 0.65) * -38).toFixed(1)}px, 0)`;
+          if (dots) dots.style.transform = `translate3d(${((t * -12) % 48).toFixed(1)}px, ${((t * -8) % 48).toFixed(1)}px, 0)`;
+        });
+
+        const modUrl = filmPath.startsWith('/') ? filmPath : `/lf/${filmPath}`;
+        const mod = await import(modUrl);
+        const info = (await mod.default(ctx)) || {};
+
+        // Mount crisp Keynote Subtitles unless film opted out
+        if (info.subs !== false) {
+          createSubtitles(stageEl, ctx, info.subs || cues.lines);
+        }
+
+        const duration = Number(info.duration || cues.duration || 180);
+        const subsOut = Array.isArray(info.subs)
+          ? info.subs
+          : (cues.lines || []).map((l) => ({ start: l.start, end: l.end, text: l.disp || l.text || '' }));
+
+        window.__info = {
+          duration,
+          fps: 30,
+          sfx: ctx._sfx,
+          music: info.music || null,
+          subs: subsOut,
+          chapters: info.chapters || [],
+          warm: info.warm || [],
+        };
+
+        window.__waitImages = () => ctx._waitImages();
+        window.__seek = (t) => ctx._seek(t);
+        window.__seekSub = (ts, t) => ctx._seek(ts);
+        window.__motion = () => 0;
+
+        ctx._seek(0);
+        await ctx._waitImages();
+        window.__ready = true;
+      } catch (e) {
+        window.__error = String((e && e.stack) || e);
+        console.error('[launch-film stage error]', e);
+      }
+    })();
+  </script>
+</body>
+</html>

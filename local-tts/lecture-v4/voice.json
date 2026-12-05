@@ -1,0 +1,22 @@
+{
+ "id": "lecture-v4-rasalgethi",
+ "name": "讲课 v4 · Gemini 3.8 Flash TTS · Rasalgethi",
+ "chosen_on": "2026-11-28",
+ "chosen_by": "配音实验室（agy + Gemini 盲评 + 客观测量；用户授权实验室自行定稿）",
+ "engine": {
+  "backend": "gemini",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Rasalgethi",
+  "style": null,
+  "style_mode": "prefix",
+  "template": "### 导演说明\n声音：一位懂行的 AI 讲师，在给学生讲一篇论文。标准普通话（大陆读音），英文术语自然地夹在中文里。\n风格：口语、自然、有轻重缓急；设问句真的在问，讲到关键词稍稍放慢、加重；句子之间承接紧凑。不要播音腔，不要念稿，不要夸张。\n语速：中等偏快。\n### 逐字稿（只念这一部分）\n{text}",
+  "tempo": 1.0
+ },
+ "template_sha256": "5a7fa0863dc8afe79710d4a280aca80140b74334cdcbaa1ab29abb1d04cca34f",
+ "sample": "samples/rasalgethi-S2-r4-full.wav",
+ "sample_sha256": "68ca77bb6da246211b75af4592a3ef34ebef1a3bed34381fbf004db427d82816",
+ "tool": "paper-studio/tools/tts_v4.py（按段整段合成 + 逐字对齐切句）",
+ "api": "paper-studio/tools/gemini_api.py（Vertex，记账）",
+ "notes": "默认（男声）。第一轮 b agy 第 1；第四轮验收（整篇样稿 47 句，新生成）agy 7/10、Gemini 9/10，两位都排第一。不加风格提示时戏剧化、Pi 读错；S2 导演说明块在所有整段里都没被念出来。",
+ "validated": "paper-studio/upgrade-v4/voice/报告.md 第四轮"
+}

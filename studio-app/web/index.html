@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Paper Studio — Real-Time Paper-to-Video Workbench</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='32' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%234285F4'/%3E%3Cstop offset='.5' stop-color='%239B72CB'/%3E%3Cstop offset='1' stop-color='%23D96570'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%23FFFFFF' stroke='%23DADCE0' stroke-width='1.2'/%3E%3Cpath d='M16 5.5C17.4 11.4 20.6 14.6 26.5 16C20.6 17.4 17.4 20.6 16 26.5C14.6 20.6 11.4 17.4 5.5 16C11.4 14.6 14.6 11.4 16 5.5Z' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('geminicut_theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Studio Header (Google Material 3 / AI Studio Bar) -->
+    <header class="studio-header m3-card">
+      <div class="brand-block">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="34" height="34" rx="11" fill="url(#gem-bg)" stroke="url(#gem-grad)" stroke-width="1.2"/>
+            <path d="M18 7.5C19.55 13.7 22.3 16.45 28.5 18C22.3 19.55 19.55 22.3 18 28.5C16.45 22.3 13.7 19.55 7.5 18C13.7 16.45 16.45 13.7 18 7.5Z" fill="url(#gem-grad)"/>
+            <defs>
+              <linearGradient id="gem-grad" x1="6" y1="6" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4285F4"/>
+                <stop offset="0.52" stop-color="#9B72CB"/>
+                <stop offset="1" stop-color="#D96570"/>
+              </linearGradient>
+              <linearGradient id="gem-bg" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4285F4" stop-opacity="0.1"/>
+                <stop offset="1" stop-color="#D96570" stop-opacity="0.08"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>Gemini Paper Studio</h1>
+            <span class="badge badge-gemini">Gemini 4</span>
+          </div>
+          <p class="brand-subtitle">Real-Time Paper-to-Video Workbench · Scientific Literature · Google AI Suite</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="run-selector-wrap">
+          <label for="runSelect" class="sr-only">Select Pipeline Run</label>
+          <select id="runSelect" class="studio-select" title="Switch paper-to-video run">
+            <option value="">Loading runs...</option>
+          </select>
+          <button id="refreshBtn" class="icon-btn" title="Refresh active run" aria-label="Refresh">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M16.5 10a6.5 6.5 0 1 1-1.6-4.27M16.5 3.5v3.25h-3.25" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div id="sseStatus" class="sse-pill sse-connecting" title="Server-Sent Events live connection status">
+          <span class="sse-dot"></span>
+          <span class="sse-label">Connecting</span>
+        </div>
+
+        <button id="themeToggleBtn" class="icon-btn" title="Toggle Light / Dark theme" aria-label="Toggle theme">
+          <svg id="themeIconSun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" class="hidden">
+            <circle cx="10" cy="10" r="3.5"/>
+            <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke-linecap="round"/>
+          </svg>
+          <svg id="themeIconMoon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65">
+            <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2a6.5 6.5 0 1 0 8.4 8.4Z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button id="toggleStreamBtn" class="btn btn-tonal" title="Toggle live activity stream">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" class="btn-icon">
+            <path d="M3 5h14M3 10h10M3 15h7" stroke-linecap="round"/>
+          </svg>
+          <span>Live Feed</span>
+          <span id="eventCountBadge" class="mini-count">0</span>
+        </button>
+
+        <button id="launchFilmBtn" class="btn btn-launch-film" title="Watch the 3-Minute Gemini Paper Studio Product Launch Film">
+          <svg viewBox="0 0 18 18" fill="none" class="btn-icon" aria-hidden="true">
+            <path d="M9 1.8C9.9 5.9 12.1 8.1 16.2 9C12.1 9.9 9.9 12.1 9 16.2C8.1 12.1 5.9 9.9 1.8 9C5.9 8.1 8.1 5.9 9 1.8Z" fill="url(#lf-btn-gem)"/>
+            <defs>
+              <linearGradient id="lf-btn-gem" x1="2" y1="2" x2="16" y2="16" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4285F4"/>
+                <stop offset="0.52" stop-color="#9B72CB"/>
+                <stop offset="1" stop-color="#D96570"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span>Watch 3-Min Launch Film</span>
+        </button>
+
+        <button id="newRunBtn" class="btn btn-primary">
+          <span>+ New Paper Job</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Live 6-Stage Pipeline Stepper -->
+    <section class="pipeline-bar m3-card" aria-label="6-Stage Pipeline Progress">
+      <div class="pipeline-meta-row">
+        <div class="run-headline">
+          <span id="runBadge" class="badge badge-blue">LIVE</span>
+          <h2 id="runTitle" class="run-title">Connecting to Gemini Paper Studio...</h2>
+          <span id="runIdTag" class="mono-chip"></span>
+          <span id="runElapsedBadge" class="elapsed-pill hidden" title="Total elapsed time (server-calibrated)">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" class="elapsed-icon">
+              <circle cx="8" cy="8" r="6"/>
+              <path d="M8 4.5V8l2.2 1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="elapsed-label">Elapsed</span>
+            <span id="runElapsedValue" class="tabular-num">00:00</span>
+          </span>
+        </div>
+        <div class="pipeline-tools">
+          <div id="parallelPill" class="parallel-pill hidden" title="Multiple stages advancing in parallel"></div>
+          <label class="toggle-switch" title="Automatically follow the active stage as SSE updates arrive">
+            <input type="checkbox" id="autoFollowToggle" checked />
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Auto-follow active stage</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="pipelineStepper" class="stepper-rail" role="tablist" aria-label="Pipeline Stages">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- Main Workspace: Stage Inspector + Collapsible Activity Stream -->
+    <div class="workspace-grid" id="workspaceGrid">
+      <main class="inspector-shell m3-card" id="stageInspector" role="tabpanel">
+        <div class="empty-state">
+          <div class="spinner"></div>
+          <p>Loading studio workspace...</p>
+        </div>
+      </main>
+
+      <aside class="activity-panel m3-card" id="activityPanel" aria-label="Live Activity Stream">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h3>Live Activity</h3>
+            <span id="liveActivityPill" class="live-count-pill">
+              <span class="live-dot-green"></span>
+              <span id="liveActivityCount">Live · 0 events</span>
+            </span>
+          </div>
+          <button id="closeStreamBtn" class="icon-btn icon-btn-sm" title="Collapse live activity" aria-label="Collapse">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 6l8 8M14 6l-8 8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <div id="activityStream" class="activity-list">
+          <div class="activity-empty">Waiting for pipeline events...</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- New Paper Job Modal (2-Step Agentic Resolve & Confirm) -->
+  <div id="newRunModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="newRunModalTitle">
+    <div class="modal-card modal-card-wide m3-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title-row">
+            <h3 id="newRunModalTitle">New Paper-to-Video Job</h3>
+            <div class="step-pills" aria-label="Job setup steps">
+              <span id="modalStepPill1" class="step-pill active">1. Search / Paste</span>
+              <span class="step-sep">→</span>
+              <span id="modalStepPill2" class="step-pill">2. Verify &amp; Confirm</span>
+            </div>
+          </div>
+          <p class="modal-sub" id="newRunModalSub">Paste a title, arXiv/DOI/HTML URL, local PDF path, or describe the paper in natural language.</p>
+        </div>
+        <button id="closeNewRunModal" class="icon-btn" aria-label="Close">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 6l8 8M14 6l-8 8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Step 1: Free-Form Query Input -->
+      <form id="resolveForm" class="modal-form">
+        <div class="form-group">
+          <label for="paperQueryInput">Paper Title, URL, DOI, Local PDF, or Description <span class="req">*</span></label>
+          <textarea
+            id="paperQueryInput"
+            name="query"
+            rows="3"
+            required
+            placeholder='e.g. "DeepMind paper on autonomous discovery fast and slow loops", https://arxiv.org/abs/2610.17184, or paper-studio/papers/.../paper.pdf'
+          ></textarea>
+          <div class="example-chips">
+            <span class="tech-tag">Try:</span>
+            <button type="button" class="example-chip" data-example="DeepMind paper on autonomous discovery fast and slow loops">DeepMind fast &amp; slow loops</button>
+            <button type="button" class="example-chip" data-example="2610.17184">arXiv:2610.17184</button>
+            <button type="button" class="example-chip" data-example="Attention Is All You Need">Attention Is All You Need</button>
+          </div>
+        </div>
+
+        <div id="resolveLoading" class="resolve-loading hidden">
+          <div class="spinner spinner-sm"></div>
+          <span>Agent is searching arXiv, OpenAlex &amp; local library...</span>
+        </div>
+
+        <div id="resolveFeedback" class="form-feedback hidden"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelNewRunBtn" class="btn btn-tonal">Cancel</button>
+          <button type="submit" id="resolveSubmitBtn" class="btn btn-primary">Resolve Paper with Agent</button>
+        </div>
+      </form>
+
+      <!-- Step 2: Review & Confirm Material -->
+      <form id="confirmRunForm" class="modal-form hidden">
+        <div id="resolvedIntentBox" class="intent-banner hidden">
+          <span class="badge badge-gemini">Agent</span>
+          <span id="resolvedIntentText"></span>
+        </div>
+
+        <div class="form-group">
+          <label>Select Verified Source Material</label>
+          <div id="candidateList" class="candidate-list"></div>
+        </div>
+
+        <div class="confirm-options-grid">
+          <div class="form-group">
+            <label for="shortInput">Short Slug</label>
+            <input
+              type="text"
+              id="shortInput"
+              name="short"
+              placeholder="e.g. duodiscover (auto-generated if blank)"
+            />
+          </div>
+          <div class="form-checks" style="justify-content:center;">
+            <label class="check-item">
+              <input type="checkbox" id="planOnlyCheck" name="plan_only" />
+              <span>Plan &amp; script only (<code>--plan-only</code>)</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="auditCitationsCheck" name="audit_citations" />
+              <span>Two-stage citation audit (<code>--audit-citations</code>)</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="newRunFeedback" class="form-feedback hidden"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="backToStep1Btn" class="btn btn-tonal">Back / Refine Search</button>
+          <button type="submit" id="submitNewRunBtn" class="btn btn-primary">Confirm &amp; Start Full Video Production</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Image / Figure Lightbox Modal -->
+  <div id="lightboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <div class="lightbox-card m3-card">
+      <div class="lightbox-header">
+        <span id="lightboxCaption" class="lightbox-caption"></span>
+        <div class="lightbox-actions">
+          <a id="lightboxOpenRaw" href="#" target="_blank" rel="noopener" class="btn btn-tonal btn-sm">Open Original</a>
+          <button id="closeLightboxBtn" class="icon-btn" aria-label="Close Preview">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 6l8 8M14 6l-8 8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" src="" alt="Preview image" />
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Min Launch Film Modal -->
+  <div id="launchFilmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="launchFilmTitle">
+    <div class="modal-card launch-film-card m3-card">
+      <div class="modal-header" style="margin-bottom:12px;">
+        <div>
+          <div class="modal-title-row">
+            <h3 id="launchFilmTitle">Gemini Paper Studio — Product Launch Film</h3>
+            <span class="badge badge-gemini">Google AI Suite</span>
+            <span id="launchFilmMetaBadge" class="badge badge-emerald">1920×1080 · 30fps</span>
+            <div class="m3-segmented" role="tablist" aria-label="Launch film edition">
+              <button type="button" class="m3-seg-btn active" data-lf-ver="v2">V2 (&lt;3m Keynote)</button>
+              <button type="button" class="m3-seg-btn" data-lf-ver="v1">V1 (3:20)</button>
+            </div>
+          </div>
+          <p class="modal-sub">From any research paper to a cinema-grade 2D/3D explainer — powered by Gemini 4, Antigravity &amp; DeepMind Scientific Literature.</p>
+        </div>
+        <button id="closeLaunchFilmBtn" class="icon-btn" aria-label="Close Launch Film">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 6l8 8M14 6l-8 8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="video-stage-box" style="max-height:520px;">
+        <video
+          id="launchFilmVideo"
+          controls
+          preload="metadata"
+          playsinline
+        ></video>
+      </div>
+
+      <div class="srt-live-bar" style="margin-top:12px;">
+        <span class="badge badge-blue">SYNC SRT</span>
+        <div id="launchFilmSrtText" class="srt-live-text">Press play to watch with synchronized English keynote captions</div>
+        <span id="launchFilmSrtTime" class="srt-live-time">00:00 / 02:41</span>
+      </div>
+
+      <div class="launch-film-footer">
+        <div class="qc-pills">
+          <span class="badge badge-slate">HTTP 206 Range Streaming</span>
+          <span class="badge badge-slate">Gemini 3.8 Flash TTS · Lyria v4 Mix</span>
+        </div>
+        <div class="lightbox-actions">
+          <a id="launchFilmDlSrt" href="/files/launch-film/exports/Gemini-Paper-Studio-Launch-v2.srt" download class="btn btn-tonal btn-sm">Download SRT</a>
+          <a id="launchFilmDlMp4" href="/files/launch-film/exports/Gemini-Paper-Studio-Launch-v2.mp4" download class="btn btn-primary btn-sm">Download MP4</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Unlock Toast Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

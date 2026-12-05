@@ -1,0 +1,21 @@
+{
+ "id": "lecture-v4-sulafat",
+ "name": "讲课 v4 · Gemini 3.8 Flash TTS · Sulafat",
+ "chosen_on": "2026-11-28",
+ "chosen_by": "配音实验室（agy + Gemini 盲评 + 客观测量；用户授权实验室自行定稿）",
+ "engine": {
+  "backend": "gemini",
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Sulafat",
+  "style": null,
+  "style_mode": "prefix",
+  "template": "### 导演说明\n声音：一位懂行的 AI 讲师，在给学生讲一篇论文。标准普通话（大陆读音），英文术语自然地夹在中文里。\n风格：口语、自然、有轻重缓急；设问句真的在问，讲到关键词稍稍放慢、加重；句子之间承接紧凑。不要播音腔，不要念稿，不要夸张。\n语速：中等偏快。\n### 逐字稿（只念这一部分）\n{text}",
+  "tempo": 1.0
+ },
+ "template_sha256": "5a7fa0863dc8afe79710d4a280aca80140b74334cdcbaa1ab29abb1d04cca34f",
+ "sample": "samples/sulafat-S2-r1b.wav",
+ "sample_sha256": "c50c47aa4f484b622409c818ee6a20ca09ebad20db9cb8eff9f60574417c6357",
+ "tool": "paper-studio/tools/tts_v4.py（按段整段合成 + 逐字对齐切句）",
+ "api": "paper-studio/tools/gemini_api.py（Vertex，记账）",
+ "notes": "女声备选：第一轮 agy 第 1（读音全对、最耐听）；第一轮 b 加导演说明后 Gemini 第 2、agy 第 3（偶尔儿化音）。"
+}

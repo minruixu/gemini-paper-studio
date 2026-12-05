@@ -1,0 +1,534 @@
+/* Gemini Paper Studio — 3-Min Product Launch Film (Google Keynote / DeepMind Motion System) */
+
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/ofl/Inter-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/ofl/JetBrainsMono-VF.ttf") format("truetype");
+  font-weight: 100 800;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("/assets/fonts/ofl/SourceSerif4-VF.ttf") format("truetype");
+  font-weight: 200 900;
+  font-display: block;
+}
+
+:root {
+  --kf-bg: #080B12;
+  --kf-surface: #111623;
+  --kf-glass: rgba(17, 22, 35, 0.78);
+  --kf-glass-border: rgba(255, 255, 255, 0.14);
+  --kf-light-canvas: #F8F9FA;
+  --kf-light-card: #FFFFFF;
+  --kf-light-border: #DADCE0;
+
+  --g-blue: #4285F4;
+  --g-blue-deep: #1A73E8;
+  --g-green: #34A853;
+  --g-green-deep: #188038;
+  --g-amber: #FBBC04;
+  --g-red: #EA4335;
+  --g-purple: #9B72CB;
+  --g-rose: #D96570;
+
+  --gemini-grad: linear-gradient(135deg, #4285F4 0%, #9B72CB 52%, #D96570 100%);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Source Serif 4", Georgia, serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--kf-bg);
+  color: #F8FAFC;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+#stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--kf-bg);
+}
+
+/* Subtle Gemini Aurora Ambient Backdrop */
+.kf-aurora {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.kf-aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(130px);
+  will-change: transform, opacity;
+}
+
+.kf-aurora-dots {
+  position: absolute;
+  inset: -64px;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1.3px, transparent 1.3px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 84% 78% at 50% 50%, #000 35%, transparent 100%);
+  will-change: transform;
+}
+
+.kf-aurora-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 40%, transparent 100%);
+}
+
+/* Scene Layer Container */
+.kf-layer {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+/* Keynote Typography */
+.kf-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8AB4F8;
+}
+
+.kf-headline {
+  margin: 0;
+  font-size: 76px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  color: #FFFFFF;
+}
+
+.kf-subhead {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: #9AA0A6;
+}
+
+.kf-grad-text {
+  background: var(--gemini-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kf-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Google Material 3 Badges & Pills */
+.kf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(20, 26, 40, 0.82);
+  color: #F1F5F9;
+  backdrop-filter: blur(16px);
+}
+
+.kf-badge svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.kf-badge.tone-light {
+  background: rgba(255, 255, 255, 0.94);
+  color: #1F1F1F;
+  border-color: #DADCE0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.kf-badge.tone-blue {
+  background: rgba(66, 133, 244, 0.18);
+  color: #AECBFA;
+  border-color: rgba(66, 133, 244, 0.48);
+}
+
+.kf-badge.tone-green {
+  background: rgba(52, 168, 83, 0.18);
+  color: #A8DAB5;
+  border-color: rgba(52, 168, 83, 0.48);
+}
+
+.kf-badge.tone-amber {
+  background: rgba(251, 188, 4, 0.16);
+  color: #FDE293;
+  border-color: rgba(251, 188, 4, 0.45);
+}
+
+.kf-badge.tone-gemini {
+  background: var(--gemini-grad);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 6px 24px rgba(66, 133, 244, 0.35);
+}
+
+/* Surfaces */
+.kf-glass-card {
+  background: rgba(18, 24, 38, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 24px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.kf-light-card {
+  background: #FFFFFF;
+  border: 1px solid #DADCE0;
+  border-radius: 24px;
+  color: #1F1F1F;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+/* 3D Liquid Glass Device / Browser Showcase Frame */
+.kf-device-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 2200px;
+  pointer-events: none;
+}
+
+.kf-device-frame {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #13161F;
+  box-shadow:
+    0 40px 100px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  display: flex;
+  flex-direction: column;
+}
+
+.kf-device-frame.theme-light {
+  background: #F8F9FA;
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.kf-device-chrome {
+  height: 44px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(15, 20, 32, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  flex-shrink: 0;
+}
+
+.kf-device-frame.theme-light .kf-device-chrome {
+  background: #F1F3F4;
+  border-bottom-color: #DADCE0;
+}
+
+.kf-traffic-lights {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kf-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.kf-dot.r { background: #FF5F56; }
+.kf-dot.y { background: #FFBD2E; }
+.kf-dot.g { background: #27C93F; }
+
+.kf-url-pill {
+  padding: 4px 18px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #CBD5E1;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.kf-device-frame.theme-light .kf-url-pill {
+  background: #FFFFFF;
+  color: #5F6368;
+  border: 1px solid #DADCE0;
+}
+
+.kf-device-screen {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: #0B0F17;
+}
+
+.kf-device-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Lower-Third Keynote Pill (for full-bleed 3D footage in Act 4) */
+.kf-lower-third {
+  position: absolute;
+  left: 64px;
+  bottom: 118px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 24px;
+  border-radius: 9999px;
+  background: rgba(10, 14, 24, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.kf-lower-third-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+
+.kf-lower-third-sub {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: #8AB4F8;
+}
+
+/* V2 Keynote Visual Primitives */
+
+/* LoupeZoom: 2.1x Macro Glass Zoom Lens */
+.kf-loupe {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 2px solid rgba(138, 180, 248, 0.68);
+  background: #0D121E;
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.65),
+    0 0 0 4px rgba(66, 133, 244, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  will-change: transform, opacity;
+}
+
+.kf-loupe-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: top left;
+  display: block;
+  pointer-events: none;
+}
+
+.kf-loupe-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  pointer-events: none;
+}
+
+.kf-loupe-label {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  background: rgba(8, 11, 18, 0.84);
+  border: 1px solid rgba(138, 180, 248, 0.55);
+  color: #E8F0FE;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+}
+
+/* PrismWipe: Diagonal Gemini Beam */
+.kf-prism-beam {
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  width: 18px;
+  background: linear-gradient(180deg, #4285F4 0%, #9B72CB 50%, #D96570 100%);
+  box-shadow: 0 0 38px 14px rgba(155, 114, 203, 0.65), 0 0 80px 24px rgba(66, 133, 244, 0.45);
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* SpectrumWave: 36-Bar Audio Frequency Visualizer */
+.kf-spectrum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 14px 20px;
+  border-radius: 22px;
+  background: rgba(14, 20, 34, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px);
+}
+
+.kf-spec-bar {
+  flex: 1;
+  min-width: 7px;
+  max-width: 14px;
+  height: 16px;
+  border-radius: 9999px;
+  will-change: height, opacity;
+}
+
+/* BentoWall6: 3x2 Simultaneous Six-Screen 3D Glass Mosaic */
+.kf-bento6-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 2400px;
+  pointer-events: none;
+}
+
+.kf-bento6-grid {
+  width: 1740px;
+  height: 860px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.kf-bento6-tile {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  background: #0B0F17;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transform-style: preserve-3d;
+  will-change: transform, opacity, border-color, box-shadow;
+}
+
+.kf-bento6-tile-tag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: rgba(8, 11, 18, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  font-size: 14px;
+  font-weight: 600;
+  color: #F8FAFC;
+}
+
+.kf-bento6-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Keynote Subtitles (Bottom-Center Pill, V2 40px High-Contrast) */
+.kf-subs-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 26px;
+  z-index: 900;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  padding: 0 96px;
+}
+
+.kf-subs-pill {
+  max-width: 1580px;
+  padding: 12px 32px;
+  border-radius: 9999px;
+  background: rgba(8, 11, 18, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px);
+  color: #FFFFFF;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.018em;
+  text-align: center;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: none;
+}
+
+.kf-subs-pill.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

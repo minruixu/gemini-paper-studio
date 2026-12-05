@@ -1,0 +1,18 @@
+{
+  "id": "lecture-v4-rasalgethi-en",
+  "name": "Lecture v4 · Gemini 3.8 Flash TTS · Rasalgethi (English)",
+  "chosen_on": "2026-12-05",
+  "chosen_by": "Gemini Paper Studio English Lecture Pipeline",
+  "engine": {
+    "backend": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Rasalgethi",
+    "style": null,
+    "style_mode": "prefix",
+    "template": "### Director Notes\nVoice: A knowledgeable AI researcher and lecturer explaining a scientific paper clearly and naturally to an engineering audience in standard American English.\nStyle: Conversational, clear, and well-paced with natural emphasis. Genuine curiosity on rhetorical questions, slight deliberate weight on key technical terms and numbers, crisp transitions between sentences. Never theatrical, never robotic, never rushed or overly dramatic.\nPace: Natural, engaging lecture cadence.\n### Transcript (Read ONLY this section)\n{text}",
+    "tempo": 1.0
+  },
+  "tool": "paper-studio/tools/tts_v4.py (paragraph synthesis + word-level alignment)",
+  "api": "paper-studio/tools/gemini_api.py (Vertex AI, metered)",
+  "notes": "Pure American English lecture voice using Gemini 3.8 Flash TTS (Rasalgethi) with prefix director notes."
+}

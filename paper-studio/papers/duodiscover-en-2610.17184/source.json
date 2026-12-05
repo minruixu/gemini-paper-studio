@@ -1,0 +1,20 @@
+{
+  "source_url": null,
+  "input_kind": "local",
+  "sha256": "7e2f3b23b12b5673ed51eebc105672b0e9ebc661e6c39293b764b0a55c6bc80b",
+  "pages": 35,
+  "metadata": {
+    "format": "PDF 1.7",
+    "title": "DuoDiscover: Scaling Autonomous Discovery Beyond the Evaluation Bottleneck",
+    "author": "Shubham Agarwal; Akshat Gupta; Mike Heddes; Dilara Soylu; Rui Meng; Patrick Tser Jern Kon; Jiefeng Chen; Mert Cemri; Shu Liu; Abe Gonzalez; Akanksha Jain; Bhavana Dalvi Mishra; Linfeng Song; Vilobh Meshram; Xiangru Tang; Jinsung Yoon; Aditya Parameswaran; Ion Stoica; Vahab Mirrokni; Burak Gokturk; Parthasarathy Ranganathan; Tomas Pfister; Nanyun Peng; Chun-Liang Li",
+    "subject": "",
+    "keywords": "",
+    "creator": "arXiv GenPDF (tex2pdf:07e334b)",
+    "producer": "pikepdf 8.15.1",
+    "creationDate": "",
+    "modDate": "",
+    "trapped": "",
+    "encryption": null
+  },
+  "local_file": "paper-studio/papers/duodiscover-en-2610.17184/paper.pdf"
+}
